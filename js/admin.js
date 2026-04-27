@@ -237,3 +237,31 @@ function viewUser(id) {
   `;
   alert(details);
 }
+
+// Event Listeners added to remove inline JS
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('[data-admin-section]').forEach(el => {
+    el.addEventListener('click', function(e) {
+      if (typeof showSection === 'function') showSection(this.getAttribute('data-admin-section'), this);
+    });
+  });
+
+  document.querySelectorAll('[data-open-modal]').forEach(el => {
+    el.addEventListener('click', function(e) {
+      if (typeof openModal === 'function') openModal(this.getAttribute('data-open-modal'));
+    });
+  });
+
+  document.querySelectorAll('[data-close-modal]').forEach(el => {
+    el.addEventListener('click', function(e) {
+      if (typeof closeModal === 'function') closeModal(this.getAttribute('data-close-modal'));
+    });
+  });
+
+  const adminBookForm = document.getElementById('adminBookForm');
+  if (adminBookForm) {
+    adminBookForm.addEventListener('submit', (e) => {
+      if (typeof handleBookSubmit === 'function') handleBookSubmit(e);
+    });
+  }
+});

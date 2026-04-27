@@ -157,3 +157,130 @@ window.addEventListener('DOMContentLoaded', async () => {
     }
   }
 });
+
+// Event Listeners added to remove inline JS
+document.addEventListener('DOMContentLoaded', () => {
+  // Navigation
+  document.querySelectorAll('[data-page]').forEach(el => {
+    el.addEventListener('click', function(e) {
+      e.preventDefault();
+      if (typeof show === 'function') show(this.getAttribute('data-page'), this);
+    });
+  });
+
+  // Mobile Navigation
+  document.querySelectorAll('[data-mob-page]').forEach(el => {
+    el.addEventListener('click', function(e) {
+      e.preventDefault();
+      if (typeof show === 'function') show(this.getAttribute('data-mob-page'), null);
+      if (typeof toggleMenu === 'function') toggleMenu();
+    });
+  });
+
+  // Logo
+  const logoBtn = document.getElementById('logoBtn');
+  if (logoBtn) {
+    logoBtn.addEventListener('click', () => {
+      if (typeof show === 'function') show('home', null);
+    });
+  }
+
+  // Hamburger
+  const hamburger = document.getElementById('hamburger');
+  if (hamburger) {
+    hamburger.addEventListener('click', () => {
+      if (typeof toggleMenu === 'function') toggleMenu();
+    });
+  }
+
+  // Auth Forms Toggle
+  document.querySelectorAll('[data-auth-form]').forEach(el => {
+    el.addEventListener('click', function(e) {
+      e.preventDefault();
+      if (typeof showAuthForm === 'function') showAuthForm(this.getAttribute('data-auth-form'));
+    });
+  });
+
+  // Auth Submit
+  document.querySelectorAll('[data-auth-submit]').forEach(el => {
+    el.addEventListener('submit', function(e) {
+      if (typeof handleAuth === 'function') handleAuth(e, this.getAttribute('data-auth-submit'));
+    });
+  });
+
+  // Resend OTP
+  const resendOtpBtn = document.getElementById('resendOtpBtn');
+  if (resendOtpBtn) {
+    resendOtpBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (typeof resendOtp === 'function') resendOtp();
+    });
+  }
+
+  // Verify OTP
+  const verifyOtpForm = document.getElementById('verifyOtpForm');
+  if (verifyOtpForm) {
+    verifyOtpForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (typeof handleVerifyOtp === 'function') handleVerifyOtp(e);
+    });
+  }
+
+  // Logout (Mobile)
+  const mobLogoutBtn = document.getElementById('mobLogoutBtn');
+  if (mobLogoutBtn) {
+    mobLogoutBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (typeof handleLogout === 'function') handleLogout();
+      if (typeof toggleMenu === 'function') toggleMenu();
+    });
+  }
+
+  // Logout
+  const logoutBtn = document.getElementById('logoutBtn');
+  if (logoutBtn) {
+    logoutBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (typeof handleLogout === 'function') handleLogout();
+    });
+  }
+
+  // Reader Close
+  const closeReaderBtn = document.getElementById('closeReaderBtn');
+  if (closeReaderBtn) {
+    closeReaderBtn.addEventListener('click', (e) => {
+      if (typeof closeReader === 'function') closeReader();
+    });
+  }
+
+  // Voice Toggle
+  const toggleVoiceBtn = document.getElementById('toggleVoiceBtn');
+  if (toggleVoiceBtn) {
+    toggleVoiceBtn.addEventListener('click', (e) => {
+      if (typeof toggleVoice === 'function') toggleVoice();
+    });
+  }
+
+  // Save Settings
+  const saveSettingsBtn = document.getElementById('saveSettingsBtn');
+  if (saveSettingsBtn) {
+    saveSettingsBtn.addEventListener('click', (e) => {
+      if (typeof saveSettings === 'function') saveSettings();
+    });
+  }
+
+  // Process Payment
+  const processPaymentBtn = document.getElementById('processPaymentBtn');
+  if (processPaymentBtn) {
+    processPaymentBtn.addEventListener('click', (e) => {
+      if (typeof processPayment === 'function') processPayment();
+    });
+  }
+
+  // FAQ Toggle
+  document.querySelectorAll('[data-faq-toggle="true"]').forEach(el => {
+    el.addEventListener('click', function() {
+      if (typeof toggleFaq === 'function') toggleFaq(this);
+    });
+  });
+});

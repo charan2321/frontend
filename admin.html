@@ -20,16 +20,16 @@
   <aside class="sidebar">
     <div class="sidebar-logo">Lingua<span>Star</span> Admin</div>
     <nav class="sidebar-nav">
-      <a class="nav-item active" onclick="showSection('overview', this)">
+      <a class="nav-item active" data-admin-section="overview">
         <span>📊</span> <span>Overview</span>
       </a>
-      <a class="nav-item" onclick="showSection('books', this)">
+      <a class="nav-item" data-admin-section="books">
         <span>📚</span> <span>Books</span>
       </a>
-      <a class="nav-item" onclick="showSection('users', this)">
+      <a class="nav-item" data-admin-section="users">
         <span>👥</span> <span>Users</span>
       </a>
-      <a class="nav-item" onclick="showSection('payments', this)">
+      <a class="nav-item" data-admin-section="payments">
         <span>💳</span> <span>Payments</span>
       </a>
     </nav>
@@ -68,7 +68,7 @@
     <section id="booksSection" class="section">
       <div class="section-header">
         <h2>Manage Library</h2>
-        <button class="btn-action" onclick="openModal('bookModal')" style="background:var(--brand-primary);color:white;border:none;font-weight:600">+ Add New Book</button>
+        <button class="btn-action" data-open-modal="bookModal" style="background:var(--brand-primary);color:white;border:none;font-weight:600">+ Add New Book</button>
       </div>
       <table class="admin-table">
         <thead><tr><th>Title</th><th>Language</th><th>Level</th><th>Price</th><th>Actions</th></tr></thead>
@@ -94,9 +94,9 @@
   <div class="modal">
     <div class="modal-header">
       <h3 id="modalTitle">Add New Book</h3>
-      <button class="btn-action" onclick="closeModal('bookModal')">✕</button>
+      <button class="btn-action" data-close-modal="bookModal">✕</button>
     </div>
-    <form id="bookForm" onsubmit="handleBookSubmit(event)">
+    <form id="bookForm" id="adminBookForm">
       <div class="modal-body">
         <div class="form-group">
           <label>Title</label>
@@ -131,7 +131,7 @@
         </div>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn-action" onclick="closeModal('bookModal')" style="margin-right:8px">Cancel</button>
+        <button type="button" class="btn-action" data-close-modal="bookModal" style="margin-right:8px">Cancel</button>
         <button type="submit" class="btn-action" style="background:var(--brand-primary);color:white;border:none">Save Book</button>
       </div>
     </form>
