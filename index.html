@@ -14,18 +14,7 @@
 <!-- Razorpay -->
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <!-- CSS -->
-<link rel="stylesheet" href="./css/theme.css?v=1.1">
-<link rel="stylesheet" href="./css/reset.css?v=1.1">
-<link rel="stylesheet" href="./css/components.css?v=1.1">
-<link rel="stylesheet" href="./css/pages/home.css?v=1.1">
-<link rel="stylesheet" href="./css/pages/books.css?v=1.1">
-<link rel="stylesheet" href="./css/pages/auth.css?v=1.1">
-<link rel="stylesheet" href="./css/pages/pricing.css?v=1.1">
-<link rel="stylesheet" href="./css/pages/payment.css?v=1.1">
-<link rel="stylesheet" href="./css/pages/profile.css?v=1.1">
-<link rel="stylesheet" href="./css/pages/about.css?v=1.1">
-<link rel="stylesheet" href="./css/pages/reader.css?v=1.1">
-<link rel="stylesheet" href="./css/pages/legal.css?v=1.1">
+<link rel="stylesheet" href="./css/main.css">
 </head>
 <body>
 
@@ -40,7 +29,7 @@
     <li><a href="#" onclick="show('books',this)">All Books</a></li>
     <li><a href="#" onclick="show('pricing',this)">Pricing</a></li>
     <li><a href="#" onclick="show('about',this)">About Us</a></li>
-    <li><a id="adminNavLink" href="./pages/admin/index.html" style="display:none; color:var(--brand-primary); font-weight:700">Admin</a>
+    <li><a id="adminNavLink" href="./admin.html" style="display:none; color:var(--brand-primary); font-weight:700">Admin</a>
       <a href="#" onclick="show('profile',this)" id="profileNavLink" style="display:none">Profile</a></li>
     <li><a href="#" class="nav-signin" onclick="show('signin',this)" id="signinNavBtn">Sign In</a></li>
     <li><a href="#" class="nav-cta" onclick="show('signup',this)" id="signupNavBtn">Sign Up</a></li>
@@ -836,13 +825,13 @@
   </div>
 </div>
 
-<script src="./js/tokenStore.js?v=1.1"></script>
-<script src="./js/api.js?v=1.1"></script>
-<script src="./js/main.js?v=1.1"></script>
-<script src="./js/auth.js?v=1.1"></script>
-<script src="./js/books.js?v=1.1"></script>
-<script src="./js/payment.js?v=1.1"></script>
-<script src="./js/profile.js?v=1.1"></script>
+<script src="./js/tokenStore.js"></script>
+<script src="./js/api.js"></script>
+<script src="./js/main.js"></script>
+<script src="./js/auth.js"></script>
+<script src="./js/books.js"></script>
+<script src="./js/payment.js"></script>
+<script src="./js/profile.js"></script>
 
 <!-- PDF.js library -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
