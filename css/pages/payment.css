@@ -1,0 +1,59 @@
+/* css/pages/payment.css */
+.payment-wrap {
+  max-width: 880px; margin: 0 auto; padding: 50px 24px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start;
+}
+.pay-left h2 { font-family: var(--font-display); font-size: 2rem; font-weight: 800; margin-bottom: 8px; }
+.pay-left > p { color: var(--text-muted); margin-bottom: 24px; font-size: 0.92rem; }
+.order-summary { background: var(--bg-warm); border-radius: var(--radius-md); padding: 20px; margin-bottom: 20px; }
+.order-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 9px 0; border-bottom: 1px solid var(--border-light); font-size: 0.88rem;
+}
+.order-item:last-child { border: none; font-weight: 700; font-size: 0.95rem; }
+.order-item .oi-name { color: var(--text-muted); }
+.upi-box {
+  background: var(--bg-card); border: 2px solid var(--brand-primary); border-radius: var(--radius-md);
+  padding: 24px; margin-bottom: 16px;
+}
+.upi-apps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
+.upi-app {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 12px 6px; border: 1.5px solid var(--bg-warm); border-radius: var(--radius-sm);
+  cursor: pointer; transition: var(--transition-fast); text-align: center; background: var(--bg-card);
+}
+.upi-app:hover, .upi-app.sel { border-color: var(--brand-primary); background: #fef8ec; }
+.upi-app .app-icon { font-size: 1.6rem; }
+.upi-app span { font-size: 0.7rem; font-weight: 600; color: var(--text-muted); }
+.upi-or { text-align: center; font-size: 0.78rem; color: var(--text-light); margin: 14px 0; position: relative; }
+.upi-or::before, .upi-or::after { content: ''; position: absolute; top: 50%; width: 40%; height: 1px; background: var(--bg-warm); }
+.upi-or::before { left: 0; } .upi-or::after { right: 0; }
+.upi-id-input { display: flex; gap: 8px; }
+.upi-id-input input { flex: 1; }
+.upi-verify-btn {
+  background: var(--text-primary); color: var(--bg-page); border: none; border-radius: var(--radius-sm);
+  padding: 0 16px; font-family: var(--font-body); font-size: 0.82rem; font-weight: 600;
+  cursor: pointer; transition: var(--transition-fast); white-space: nowrap;
+}
+.upi-verify-btn:hover { background: var(--brand-primary); }
+.upi-qr-section { text-align: center; margin-top: 16px; }
+.qr-box { display: inline-block; padding: 16px; background: var(--bg-card); border: 2px solid var(--bg-warm); border-radius: var(--radius-md); margin-bottom: 8px; }
+.qr-label { font-size: 0.75rem; color: var(--text-muted); }
+.qr-amount { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; color: var(--brand-primary); margin-top: 4px; }
+.secure-note { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 0.75rem; color: var(--text-muted); margin-top: 10px; }
+.rzp-badge { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 10px; font-size: 0.72rem; color: var(--text-muted); }
+.success-overlay { display: none; position: fixed; inset: 0; z-index: 400; background: rgba(0,0,0,0.7); align-items: center; justify-content: center; }
+.success-overlay.open { display: flex; }
+.success-box {
+  background: var(--bg-card); border-radius: var(--radius-lg); padding: 40px 36px;
+  max-width: 360px; width: 90%; text-align: center;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.3); animation: popIn 0.4s ease;
+}
+@keyframes popIn { from{transform:scale(0.85);opacity:0} to{transform:scale(1);opacity:1} }
+.success-icon { font-size: 3.5rem; margin-bottom: 16px; }
+.success-box h3 { font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; margin-bottom: 8px; }
+.success-box p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 20px; }
+.success-box .tx-id { font-size: 0.75rem; color: var(--text-light); margin-bottom: 20px; }
+.btn-close-success { background: var(--text-primary); color: var(--bg-page); border: none; border-radius: var(--radius-sm); padding: 12px 28px; font-family: var(--font-body); font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+.btn-close-success:hover { background: var(--brand-primary); }
+@media (max-width: 900px) { .payment-wrap { grid-template-columns: 1fr; padding: 32px 20px; gap: 32px; } .upi-apps { grid-template-columns: repeat(2, 1fr); } }

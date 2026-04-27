@@ -1,0 +1,131 @@
+/* css/pages/books.css */
+
+/* ============================================================
+   BOOKS PAGE — PDF preview with blur + no right-click
+   ============================================================ */
+.page-header { padding: 50px 60px 32px; border-bottom: 1px solid var(--bg-warm); }
+.page-header h1 { font-family: var(--font-display); font-size: 2.6rem; font-weight: 900; margin-bottom: 6px; }
+.page-header p { color: var(--text-muted); font-size: 0.95rem; }
+
+.filters-bar { display: flex; gap: 8px; padding: 18px 60px; border-bottom: 1px solid var(--bg-warm); flex-wrap: wrap; }
+.filter-btn {
+  padding: 6px 16px; border-radius: var(--radius-pill); border: 1px solid var(--bg-warm);
+  background: var(--bg-card); cursor: pointer; font-family: var(--font-body);
+  font-size: 0.8rem; font-weight: 500; transition: var(--transition-fast); color: var(--text-primary);
+}
+.filter-btn.on, .filter-btn:hover { background: var(--text-primary); color: var(--bg-page); border-color: var(--text-primary); }
+
+.books-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 24px; padding: 36px 60px 60px;
+}
+.book-item {
+  background: var(--bg-card); border-radius: var(--radius-md); overflow: hidden;
+  box-shadow: 0 2px 12px var(--shadow-sm); transition: var(--transition-base); cursor: pointer;
+}
+.book-item:hover { transform: translateY(-5px); box-shadow: 0 14px 36px var(--shadow-md); }
+.book-cover-wrap { position: relative; overflow: hidden; }
+
+/* PDF preview canvas inside book cover */
+.pdf-preview-wrap {
+  position: relative; height: 190px; overflow: hidden;
+  user-select: none;
+}
+.pdf-preview-wrap canvas {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: blur(6px) brightness(0.7);
+  transform: scale(1.05); /* hide blur edges */
+  pointer-events: none;
+}
+.pdf-lock {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; color: white; gap: 6px;
+  background: rgba(0,0,0,0.18);
+}
+.pdf-lock .lock-icon { font-size: 2rem; }
+.pdf-lock span { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.9; }
+.preview-btn {
+  margin-top: 8px; background: rgba(255,255,255,0.25); color: white;
+  border: 1px solid rgba(255,255,255,0.5); border-radius: var(--radius-pill);
+  padding: 5px 14px; font-size: 0.72rem; font-weight: 600; cursor: pointer;
+  font-family: var(--font-body); transition: var(--transition-fast);
+}
+.preview-btn:hover { background: rgba(255,255,255,0.4); }
+
+.book-info { padding: 14px 16px 18px; }
+.book-lang { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand-primary); margin-bottom: 5px; }
+.book-info h3 { font-family: var(--font-display); font-size: 1rem; margin-bottom: 3px; }
+.book-info .author { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 8px; }
+.book-price { display: flex; align-items: center; justify-content: space-between; }
+.price { font-weight: 700; font-size: 1rem; color: var(--text-primary); }
+.add-btn {
+  background: var(--text-primary); color: var(--bg-page);
+  border: none; border-radius: var(--radius-sm); padding: 6px 13px;
+  font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: var(--transition-fast);
+}
+.add-btn:hover { background: var(--brand-primary); }
+.book-stars { color: var(--brand-primary); font-size: 0.78rem; margin-bottom: 7px; opacity: 0.8; }
+
+/* PDF Modal */
+.pdf-modal-overlay {
+  display: none; position: fixed; inset: 0; z-index: 300;
+  background: rgba(0,0,0,0.75); align-items: center; justify-content: center;
+  padding: 20px;
+}
+.pdf-modal-overlay.open { display: flex; }
+.pdf-modal {
+  background: var(--bg-card); border-radius: var(--radius-md); overflow: hidden;
+  width: 100%; max-width: 620px; max-height: 90vh;
+  display: flex; flex-direction: column; box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+}
+.pdf-modal-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 20px; border-bottom: 1px solid var(--bg-warm);
+}
+.pdf-modal-header h3 { font-family: var(--font-display); font-size: 1.1rem; }
+.pdf-modal-close {
+  background: none; border: none; font-size: 1.4rem; cursor: pointer;
+  color: var(--text-muted); line-height: 1; width: 32px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: var(--radius-sm); transition: var(--transition-fast);
+}
+.pdf-modal-close:hover { background: var(--bg-warm); }
+.pdf-modal-body { padding: 0; overflow: hidden; position: relative; flex: 1; }
+.pdf-modal-canvas-wrap {
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  min-height: 340px; background: #f0f0f0;
+}
+.pdf-modal-canvas-wrap canvas {
+  max-width: 100%; filter: blur(10px) brightness(0.6);
+  pointer-events: none; user-select: none;
+}
+.pdf-blur-overlay {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 10px; color: white;
+  background: rgba(0,0,0,0.15); text-align: center; padding: 20px;
+}
+.pdf-blur-overlay .lock-big { font-size: 3rem; }
+.pdf-blur-overlay h4 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; }
+.pdf-blur-overlay p { font-size: 0.85rem; opacity: 0.9; max-width: 280px; }
+.pdf-modal-footer {
+  padding: 16px 20px; border-top: 1px solid var(--bg-warm);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  flex-wrap: wrap;
+}
+.pdf-modal-footer .price-tag { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; color: var(--brand-primary); }
+.btn-buy-now {
+  background: var(--brand-primary); color: white; border: none; border-radius: var(--radius-sm);
+  padding: 11px 24px; font-family: var(--font-body); font-size: 0.92rem;
+  font-weight: 700; cursor: pointer; transition: var(--transition-base);
+}
+.btn-buy-now:hover { background: var(--brand-accent); }
+
+@media (max-width: 900px) {
+  .page-header { padding: 36px 24px 24px; }
+  .filters-bar { padding: 14px 24px; }
+  .books-grid { grid-template-columns: repeat(2, 1fr); padding: 24px; gap: 16px; }
+}
+@media (max-width: 480px) {
+  .books-grid { grid-template-columns: 1fr; }
+}

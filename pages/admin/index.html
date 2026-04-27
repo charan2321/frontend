@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LinguaStar Admin — Management Console</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- CSS -->
+<link rel="stylesheet" href="../../css/theme.css">
+<link rel="stylesheet" href="../../css/reset.css">
+<link rel="stylesheet" href="./admin.css">
+
+</head>
+<body>
+
+<div class="admin-layout">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">Lingua<span>Star</span> Admin</div>
+    <nav class="sidebar-nav">
+      <a class="nav-item active" onclick="showSection('overview', this)">
+        <span>📊</span> <span>Overview</span>
+      </a>
+      <a class="nav-item" onclick="showSection('books', this)">
+        <span>📚</span> <span>Books</span>
+      </a>
+      <a class="nav-item" onclick="showSection('users', this)">
+        <span>👥</span> <span>Users</span>
+      </a>
+      <a class="nav-item" onclick="showSection('payments', this)">
+        <span>💳</span> <span>Payments</span>
+      </a>
+    </nav>
+    <div class="sidebar-nav" style="margin-top:auto">
+      <a class="nav-item" href="../../index.html">
+        <span>⬅️</span> <span>Back to Site</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main">
+    <header class="header">
+      <h1 id="sectionTitle">Overview</h1>
+      <div class="user-pill">Admin User</div>
+    </header>
+
+    <!-- Overview Section -->
+    <section id="overviewSection" class="section active">
+      <div class="stats-grid">
+        <div class="stat-card"><h3>Total Users</h3><div class="val" id="statUsers">...</div></div>
+        <div class="stat-card"><h3>Total Books</h3><div class="val" id="statBooks">...</div></div>
+        <div class="stat-card"><h3>Active Subs</h3><div class="val" id="statSubs">...</div></div>
+        <div class="stat-card"><h3>Revenue</h3><div class="val" id="statRevenue">₹0</div></div>
+      </div>
+      <div class="section-header">
+        <h2>Recent Activity</h2>
+      </div>
+      <table class="admin-table">
+        <thead><tr><th>Action</th><th>User</th><th>Date</th></tr></thead>
+        <tbody id="recentActivity"></tbody>
+      </table>
+    </section>
+
+    <!-- Books Section -->
+    <section id="booksSection" class="section">
+      <div class="section-header">
+        <h2>Manage Library</h2>
+        <button class="btn-action" onclick="openModal('bookModal')" style="background:var(--brand-primary);color:white;border:none;font-weight:600">+ Add New Book</button>
+      </div>
+      <table class="admin-table">
+        <thead><tr><th>Title</th><th>Language</th><th>Level</th><th>Price</th><th>Actions</th></tr></thead>
+        <tbody id="booksList"></tbody>
+      </table>
+    </section>
+
+    <!-- Users Section -->
+    <section id="usersSection" class="section">
+      <div class="section-header">
+        <h2>Users Console</h2>
+      </div>
+      <table class="admin-table">
+        <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Subscription</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="usersList"></tbody>
+      </table>
+    </section>
+  </main>
+</div>
+
+<!-- Add/Edit Book Modal -->
+<div class="modal-overlay" id="bookModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modalTitle">Add New Book</h3>
+      <button class="btn-action" onclick="closeModal('bookModal')">✕</button>
+    </div>
+    <form id="bookForm" onsubmit="handleBookSubmit(event)">
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Title</label>
+          <input type="text" id="bookTitle" required placeholder="e.g. Hindi Basics">
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div class="form-group">
+            <label>Language</label>
+            <select id="bookLanguage">
+              <option>Hindi</option><option>Tamil</option><option>Telugu</option><option>Marathi</option>
+              <option>Kannada</option><option>Bengali</option><option>Malayalam</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Level</label>
+            <select id="bookLevel">
+              <option>Beginner</option><option>Intermediate</option><option>Advanced</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Price (₹)</label>
+          <input type="number" id="bookPrice" value="59" required>
+        </div>
+        <div class="form-group">
+          <label>Book PDF File</label>
+          <input type="file" id="bookPdf" accept="application/pdf" required>
+        </div>
+        <div class="form-group">
+          <label>Cover Image (Optional)</label>
+          <input type="file" id="bookCover" accept="image/*">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-action" onclick="closeModal('bookModal')" style="margin-right:8px">Cancel</button>
+        <button type="submit" class="btn-action" style="background:var(--brand-primary);color:white;border:none">Save Book</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- JS -->
+<script src="../../js/tokenStore.js"></script>
+<script src="../../js/api.js"></script>
+<script src="./admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LinguaStar — Master Indian Languages</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- PDF.js for blurred PDF preview -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+<!-- Razorpay -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<!-- CSS -->
+<link rel="stylesheet" href="./css/theme.css?v=1.1">
+<link rel="stylesheet" href="./css/reset.css?v=1.1">
+<link rel="stylesheet" href="./css/components.css?v=1.1">
+<link rel="stylesheet" href="./css/pages/home.css?v=1.1">
+<link rel="stylesheet" href="./css/pages/books.css?v=1.1">
+<link rel="stylesheet" href="./css/pages/auth.css?v=1.1">
+<link rel="stylesheet" href="./css/pages/pricing.css?v=1.1">
+<link rel="stylesheet" href="./css/pages/payment.css?v=1.1">
+<link rel="stylesheet" href="./css/pages/profile.css?v=1.1">
+<link rel="stylesheet" href="./css/pages/about.css?v=1.1">
+<link rel="stylesheet" href="./css/pages/reader.css?v=1.1">
+<link rel="stylesheet" href="./css/pages/legal.css?v=1.1">
+</head>
+<body>
+
+<!-- Global Performance Loader -->
+<div id="loader"></div>
+
+<!-- ===== NAVBAR ===== -->
+<nav>
+  <div class="logo" onclick="show('home', null)">Lingua<span>Star</span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#" class="active" onclick="show('home',this)">Home</a></li>
+    <li><a href="#" onclick="show('books',this)">All Books</a></li>
+    <li><a href="#" onclick="show('pricing',this)">Pricing</a></li>
+    <li><a href="#" onclick="show('about',this)">About Us</a></li>
+    <li><a id="adminNavLink" href="./pages/admin/index.html" style="display:none; color:var(--brand-primary); font-weight:700">Admin</a>
+      <a href="#" onclick="show('profile',this)" id="profileNavLink" style="display:none">Profile</a></li>
+    <li><a href="#" class="nav-signin" onclick="show('signin',this)" id="signinNavBtn">Sign In</a></li>
+    <li><a href="#" class="nav-cta" onclick="show('signup',this)" id="signupNavBtn">Sign Up</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#" onclick="show('home',null);toggleMenu()">Home</a>
+  <a href="#" onclick="show('books',null);toggleMenu()">All Books</a>
+  <a href="#" onclick="show('pricing',null);toggleMenu()">Pricing</a>
+  <a href="#" onclick="show('about',null);toggleMenu()">About Us</a>
+  <a href="#" id="mobProfileLink" style="display:none" onclick="show('profile',null);toggleMenu()">Profile</a>
+  <a href="#" onclick="show('signin',null);toggleMenu()" id="mobSignin">Sign In</a>
+  <a href="#" class="mob-cta" onclick="show('signup',null);toggleMenu()" id="mobSignup">Sign Up</a>
+  <a href="#" onclick="handleLogout();toggleMenu()" id="mobLogout" style="display:none">Log Out</a>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- ========== HOME ========== -->
+<div class="page active" id="home">
+  <div class="hero">
+    <div class="hero-text">
+      <span class="hero-badge">🇮🇳 12 Indian Languages</span>
+      <h1>Master Any Language<em>Through Books</em></h1>
+      <p>Curated textbooks, workbooks, and novels for every learner — from absolute beginner to fluent speaker. Guided by experts, loved by thousands.</p>
+      <div class="btn-group">
+        <button class="btn-primary" onclick="show('books', null)">Browse Books</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="book-stack">
+        <div class="book-card bc1"><h3>हिंदी सीखें</h3><small>Hindi Beginner</small></div>
+        <div class="book-card bc2"><h3>தமிழ் பேசலாம்</h3><small>Tamil Guide</small></div>
+        <div class="book-card bc3"><h3>मराठी वाचन</h3><small>Marathi Advanced</small></div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="stats-bar">
+    <div class="stat"><h2>24K+</h2><p>Books in Library</p></div>
+    <div class="stat"><h2>120K+</h2><p>Active Learners</p></div>
+    <div class="stat"><h2>12</h2><p>Indian Languages</p></div>
+  </div>
+  
+  <div class="languages-section">
+    <div class="section-label">Browse by Language</div>
+    <h2>What will you learn today?</h2>
+    <div class="lang-chips">
+      <div class="lang-chip" onclick="show('books',null)"><span class="flag">🇮🇳</span> Hindi</div>
+      <div class="lang-chip" onclick="show('books',null)"><span class="flag">🇮🇳</span> Tamil</div>
+      <div class="lang-chip" onclick="show('books',null)"><span class="flag">🇮🇳</span> Telugu</div>
+      <div class="lang-chip" onclick="show('books',null)"><span class="flag">🇮🇳</span> Kannada</div>
+      <div class="lang-chip" onclick="show('books',null)"><span class="flag">🇮🇳</span> Malayalam</div>
+      <div class="lang-chip" onclick="show('books',null)"><span class="flag">🇮🇳</span> Bengali</div>
+      <div class="lang-chip" onclick="show('books',null)"><span class="flag">🇮🇳</span> Marathi</div>
+      <div class="lang-chip" onclick="show('books',null)"><span class="flag">🇮🇳</span> Gujarati</div>
+      <div class="lang-chip" onclick="show('books',null)"><span class="flag">🇮🇳</span> Punjabi</div>
+      <div class="lang-chip" onclick="show('books',null)"><span class="flag">🇮🇳</span> Odia</div>
+      <div class="lang-chip" onclick="show('books',null)"><span class="flag">🇮🇳</span> Assamese</div>
+      <div class="lang-chip" onclick="show('books',null)"><span class="flag">🇮🇳</span> Urdu</div>
+    </div>
+  </div>
+
+  <!-- Futuristic Features Showcase -->
+  <div class="container" style="padding: 80px 0; border-top: 1px solid var(--bg-warm);">
+    <div class="section-label" style="text-align:center">The Future of Reading</div>
+    <h2 style="text-align:center; font-family:var(--font-display); font-size:2.8rem; margin-bottom:60px;">5 Power Features Built for You</h2>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-icon" style="background:#fff9e6; color:#c9922a">🔊</div>
+        <h3>AI Voice Assistant</h3>
+        <p>Listen to your favorite books with our built-in automated narration engine. Perfect for pronunciation!</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon" style="background:#e6f3ff; color:#2a6080">⏱️</div>
+        <h3>Live Activity Pings</h3>
+        <p>Every minute of reading is tracked. Watch your streak and hours grow in your profile in real-time.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon" style="background:#e6ffef; color:#27ae60">⚡</div>
+        <h3>Instant Load System</h3>
+        <p>No more blank screens. Our global progress loader and shimmer effects keep you moving fast.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon" style="background:#fff0f0; color:#c0392b">🛡️</div>
+        <h3>Anti-Theft Canvas</h3>
+        <p>Secure binary streaming ensures your content stays protected. No more unauthorized downloads.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon" style="background:#f3e6ff; color:#8e44ad">📊</div>
+        <h3>Admin Analytics</h3>
+        <p>High-speed data aggregation for creators to track revenue and growth stats instantly.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== ALL BOOKS ========== -->
+<div class="page" id="books">
+  <div class="page-header">
+    <div class="section-label">Our Collection</div>
+    <h1>All Books</h1>
+    <p>Click any cover to preview — buy to unlock the full content</p>
+  </div>
+  <div class="filters-bar" id="booksFilterBar">
+    <button class="filter-btn on" onclick="filterActive(this)">All</button>
+    <button class="filter-btn" onclick="filterActive(this)">Hindi</button>
+    <button class="filter-btn" onclick="filterActive(this)">Tamil</button>
+    <button class="filter-btn" onclick="filterActive(this)">Telugu</button>
+    <button class="filter-btn" onclick="filterActive(this)">Marathi</button>
+    <button class="filter-btn" onclick="filterActive(this)">Beginner</button>
+    <button class="filter-btn" onclick="filterActive(this)">Advanced</button>
+  </div>
+  <div class="books-grid" id="booksGrid">
+    <!-- Books will be injected here by books.js -->
+  </div>
+</div>
+
+<!-- PDF Modal -->
+<div class="pdf-modal-overlay" id="pdfModal">
+  <div class="pdf-modal">
+    <div class="pdf-modal-header">
+      <h3 id="pdfModalTitle">Book Preview</h3>
+      <button class="pdf-modal-close" onclick="closePdfModal()">✕</button>
+    </div>
+    <div class="pdf-modal-body">
+      <div class="pdf-modal-canvas-wrap" oncontextmenu="return false;">
+        <canvas id="pdfModalCanvas"></canvas>
+        <div class="pdf-blur-overlay">
+          <div class="lock-big">🔒</div>
+          <h4>Buy to Read</h4>
+          <p>Preview is blurred. Purchase this book to unlock the full content instantly.</p>
+        </div>
+      </div>
+    </div>
+    <div class="pdf-modal-footer">
+      <div>
+        <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:2px;">Book Price</div>
+        <div class="price-tag" id="pdfModalPrice">₹59</div>
+      </div>
+      <button class="btn-buy-now" id="pdfModalBuy">Buy Now</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SIGN IN ========== -->
+<div class="page" id="signin">
+  <div class="auth-wrap">
+    <div class="auth-box">
+      <div class="auth-logo">Lingua<span>Star</span></div>
+      <h2>Welcome Back</h2>
+      <p class="sub">Sign in to continue your language journey</p>
+      <div class="lock-msg" id="signinLockMsg"></div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="signinEmail" placeholder="you@example.com" oninput="clearErr('signinEmail')">
+        <div class="field-error" id="signinEmailErr">Please enter a valid email.</div>
+      </div>
+      <div class="form-group">
+        <label>Password <span class="forgot" onclick="handleForgot()">Forgot password?</span></label>
+        <div class="input-wrap">
+          <input type="password" id="signinPwd" placeholder="••••••••" oninput="clearErr('signinPwd')">
+          <button class="eye-btn" type="button" onclick="toggleEye('signinPwd',this)">👁</button>
+        </div>
+        <div class="field-error" id="signinPwdErr">Password is required.</div>
+      </div>
+      <button class="btn-pay" id="signinBtn" onclick="handleSignin()">Sign In</button>
+      <p class="auth-link">New here? <a onclick="show('signup',null)">Create an account →</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ========== FORGOT PASSWORD ========== -->
+<div class="page" id="forgotPwd">
+  <div class="auth-wrap">
+    <div class="auth-box">
+      <div class="auth-logo">Lingua<span>Star</span></div>
+
+      <!-- Step 1: Enter Email -->
+      <div id="fpStep1">
+        <h2>Reset Password</h2>
+        <p class="sub">Enter your registered email to receive a reset code</p>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="fpEmail" placeholder="you@example.com">
+          <div class="field-error" id="fpEmailErr">Please enter a valid email.</div>
+        </div>
+        <button class="btn-pay" id="fpSendBtn" onclick="handleFpSend()">Send Reset Code</button>
+        <p class="auth-link"><a onclick="show('signin',null)">← Back to Sign In</a></p>
+      </div>
+
+      <!-- Step 2: Enter OTP -->
+      <div id="fpStep2" style="display:none">
+        <h2>Enter OTP</h2>
+        <p class="sub">We sent a 6-digit code to <strong id="fpEmailDisplay"></strong></p>
+        <div class="form-group">
+          <label>Verification Code</label>
+          <input type="text" id="fpOtp" placeholder="123456" maxlength="6" style="letter-spacing:8px;font-size:22px;text-align:center;">
+          <div class="field-error" id="fpOtpErr">Invalid or expired OTP.</div>
+        </div>
+        <button class="btn-pay" id="fpVerifyBtn" onclick="handleFpVerify()">Verify Code</button>
+        <p class="auth-link"><a onclick="handleFpResend()">Resend code</a></p>
+      </div>
+
+      <!-- Step 3: New Password -->
+      <div id="fpStep3" style="display:none">
+        <h2>New Password</h2>
+        <p class="sub">Almost done! Choose a strong new password</p>
+        <div class="form-group">
+          <label>New Password</label>
+          <div class="input-wrap">
+            <input type="password" id="fpNewPwd" placeholder="Min. 8 characters" oninput="checkStrength(this.value)">
+            <button class="eye-btn" type="button" onclick="toggleEye('fpNewPwd',this)">👁</button>
+          </div>
+          <div class="strength-wrap">
+            <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+            <div class="strength-text" id="strengthText"></div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Confirm Password</label>
+          <div class="input-wrap">
+            <input type="password" id="fpNewPwd2" placeholder="Re-enter new password">
+            <button class="eye-btn" type="button" onclick="toggleEye('fpNewPwd2',this)">👁</button>
+          </div>
+          <div class="field-error" id="fpPwdErr">Passwords do not match.</div>
+        </div>
+        <button class="btn-pay" id="fpResetBtn" onclick="handleFpReset()">Save New Password</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ========== SIGN UP ========== -->
+<div class="page" id="signup">
+  <div class="auth-wrap">
+    <div class="auth-box">
+      <div class="auth-logo">Lingua<span>Star</span></div>
+      <h2>Create Account</h2>
+      <p class="sub">Join thousands of Indian language learners</p>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="signupName" placeholder="Arjun Mehta" oninput="clearErr('signupName')">
+        <div class="field-error" id="signupNameErr">Please enter your name.</div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="signupEmail" placeholder="you@example.com" oninput="validateSignupEmail()">
+        <div class="field-error" id="signupEmailErr">Please enter a valid email.</div>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <div class="input-wrap">
+          <input type="password" id="signupPwd" placeholder="Min. 8 characters" oninput="checkStrength(this.value)">
+          <button class="eye-btn" type="button" onclick="toggleEye('signupPwd',this)">👁</button>
+        </div>
+        <div class="strength-wrap">
+          <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+          <div class="strength-text" id="strengthText"></div>
+        </div>
+        <div class="field-error" id="signupPwdErr">Password must be at least 8 characters.</div>
+      </div>
+      <div class="form-group">
+        <label>Confirm Password</label>
+        <div class="input-wrap">
+          <input type="password" id="signupPwd2" placeholder="Re-enter password" oninput="clearErr('signupPwd2')">
+          <button class="eye-btn" type="button" onclick="toggleEye('signupPwd2',this)">👁</button>
+        </div>
+        <div class="field-error" id="signupPwd2Err">Passwords do not match.</div>
+      </div>
+      <div class="check-row">
+        <input type="checkbox" id="agreeTerms" onchange="clearErr('agreeTerms')">
+        <label for="agreeTerms">I agree to the <a onclick="show('terms',null)">Terms of Service</a> and <a onclick="show('privacy',null)">Privacy Policy</a></label>
+      </div>
+      <div class="field-error" id="signupTermsErr" style="margin-bottom:10px">Please accept the terms.</div>
+      <button class="btn-pay" id="signupBtn" onclick="handleSignup()">Create Account</button>
+      <p class="auth-link">Already have an account? <a onclick="show('signin',null)">Sign In →</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ========== OTP VERIFICATION ========== -->
+<div class="page" id="otp">
+  <div class="auth-container" style="min-height: 80vh;">
+    <div class="auth-card" style="max-width: 380px; padding: 40px 30px; text-align: center;">
+      <div class="auth-logo" style="margin-bottom: 20px;">Lingua<span>Star</span></div>
+      <h2 style="font-size: 1.8rem; margin-bottom: 8px;">Verify Your Email</h2>
+      <p class="sub" style="font-size: 0.9rem; color: #666;">We've sent a 6-digit code to <br><strong id="otpEmailDisplay" style="color: var(--brand-primary);">—</strong></p>
+      
+      <div class="form-group" style="margin-top:32px">
+        <div style="display: flex; gap: 8px; justify-content: center; margin-bottom: 8px;">
+          <input type="text" id="otpValue" maxlength="6" 
+            style="text-align:center; font-size:1.8rem; letter-spacing:10px; font-weight:800; width: 100%; height: 60px; border-radius: 12px; border: 2px solid #eee; background: #fafafa;" 
+            placeholder="000000" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+        </div>
+        <div class="field-error" id="otpErr" style="text-align: center;">Invalid or expired OTP.</div>
+      </div>
+      
+      <button class="btn-pay" id="verifyOtpBtn" onclick="handleVerifyOtp()" style="margin-top: 10px; height: 55px; font-size: 1.1rem;">Verify Code</button>
+      
+      <div style="margin-top: 24px; font-size: 0.9rem; color: #888;">
+        Didn't get the code? <a onclick="resendOtp()" style="color: var(--brand-primary); font-weight: 600; cursor: pointer;">Resend OTP</a>
+      </div>
+      <div style="margin-top: 12px; font-size: 0.9rem;">
+        <a onclick="show('signup',null)" style="color: #666; cursor: pointer;">← Use a different email</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== PRICING ========== -->
+<div class="page" id="pricing">
+  <div class="pricing-hero">
+    <div class="section-label">Special Pricing</div>
+    <h1>Learn All Indian Languages<em>At One Price</em></h1>
+    <p>Unlock the full library instantly. Choose a plan that fits your learning pace.</p>
+  </div>
+  <div class="pricing-cards">
+    <div class="plan-card">
+      <div class="plan-icon">📖</div>
+      <div class="plan-name">Single Book</div>
+      <div class="plan-tagline">Pay per book, keep forever</div>
+      <div class="plan-price"><span class="currency">₹</span><span class="amount">59</span></div>
+      <div class="plan-duration">per book · permanent access</div>
+      <ul class="plan-features">
+        <li>Access to 1 book</li>
+        <li>Read anytime, any device</li>
+        <li>Content protected</li>
+      </ul>
+      <button class="btn-plan" onclick="show('books',null)">Browse Books</button>
+    </div>
+    <div class="plan-card popular">
+      <div class="popular-badge">Most Popular</div>
+      <div class="plan-icon">🌟</div>
+      <div class="plan-name">Standard Plan</div>
+      <div class="plan-tagline">All books, one month</div>
+      <div class="plan-price"><span class="currency">₹</span><span class="amount">199</span></div>
+      <div class="plan-duration">30 days · all books</div>
+      <ul class="plan-features">
+        <li>Access to entire library</li>
+        <li>All 12 Indian languages</li>
+        <li>Read anytime, any device</li>
+        <li>Content protected</li>
+      </ul>
+      <button class="btn-plan" onclick="startSubscriptionCheckout('30day')">Get Standard Access</button>
+    </div>
+    <div class="plan-card">
+      <div class="plan-icon">👑</div>
+      <div class="plan-name">Premium Plan</div>
+      <div class="plan-tagline">All books, two months</div>
+      <div class="plan-price"><span class="currency">₹</span><span class="amount">299</span></div>
+      <div class="plan-duration">60 days · all books</div>
+      <ul class="plan-features">
+        <li>Access to entire library</li>
+        <li>All 12 Indian languages</li>
+        <li>Read anytime, any device</li>
+        <li>Content protected</li>
+        <li>Best value per day</li>
+      </ul>
+      <button class="btn-plan" onclick="startSubscriptionCheckout('60day')">Get Premium Access</button>
+    </div>
+  </div>
+  <div class="pricing-faq" style="padding:0 60px 80px">
+    <div class="section-label">Questions</div>
+    <h2>Frequently Asked</h2>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">Can I download books? <span class="faq-icon">+</span></button>
+      <div class="faq-answer">No. Books are accessible only within the LinguaStar reader. Downloads are disabled to protect authors and publishers.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">What happens after my plan expires? <span class="faq-icon">+</span></button>
+      <div class="faq-answer">After expiry, individually purchased books remain accessible. Subscription-only access is locked until you renew.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">Which payment methods are accepted? <span class="faq-icon">+</span></button>
+      <div class="faq-answer">We accept UPI (GPay, PhonePe, Paytm), credit/debit cards, and net banking via Razorpay — India's leading payment gateway.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== PAYMENT ========== -->
+<div class="page" id="payment">
+  <div class="payment-wrap">
+    <div class="pay-left">
+      <div class="section-label">Checkout</div>
+      <h2>Complete Your Order</h2>
+      <p>Pay securely via UPI. Access unlocked instantly after payment.</p>
+      <div class="order-summary">
+        <div class="order-item"><span class="oi-name" id="cartBookName">—</span><span id="cartBookPrice">—</span></div>
+        <div class="order-item" id="cartGSTRow" style="display:none"><span class="oi-name">GST</span><span id="cartGST">—</span></div>
+        <div class="order-item"><span class="oi-name">Total</span><span style="color:var(--brand-primary)" id="cartTotal">—</span></div>
+      </div>
+      <div class="form-group"><label>Your Name</label><input type="text" id="payName" placeholder="Arjun Mehta"></div>
+      <div class="form-group"><label>Email (for receipt)</label><input type="email" id="payEmail" placeholder="arjun@email.com"></div>
+    </div>
+    <div class="pay-right">
+      <div class="section-label">Payment Method</div>
+      <div class="upi-box">
+        <div class="upi-box-header">
+          <div style="font-size:2rem">📱</div>
+          <div><h3>Pay via UPI / Card</h3><p>Powered by Razorpay</p></div>
+        </div>
+        <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em">Choose Payment Method</p>
+        <div class="upi-apps" id="upiApps" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <div class="upi-app sel" onclick="selectUpiApp(this,'gpay')"><div class="app-icon">🟢</div><span>UPI / GPay</span></div>
+          <div class="upi-app" onclick="selectUpiApp(this,'card')"><div class="app-icon">💳</div><span>Credit/Debit Card</span></div>
+          <div class="upi-app" onclick="selectUpiApp(this,'netbanking')"><div class="app-icon">🏦</div><span>NetBanking</span></div>
+          <div class="upi-app" onclick="selectUpiApp(this,'wallet')"><div class="app-icon">💼</div><span>Wallets</span></div>
+        </div>
+        <div class="upi-or">All methods processed securely by Razorpay</div>
+        <div class="upi-qr-section">
+          <div class="qr-box">
+            <svg width="100" height="100" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="4" width="34" height="34" rx="3" fill="#1a1208"/><rect x="10" y="10" width="22" height="22" rx="2" fill="#fdf6e9"/><rect x="14" y="14" width="14" height="14" rx="1" fill="#1a1208"/>
+              <rect x="82" y="4" width="34" height="34" rx="3" fill="#1a1208"/><rect x="88" y="10" width="22" height="22" rx="2" fill="#fdf6e9"/><rect x="92" y="14" width="14" height="14" rx="1" fill="#1a1208"/>
+              <rect x="4" y="82" width="34" height="34" rx="3" fill="#1a1208"/><rect x="10" y="88" width="22" height="22" rx="2" fill="#fdf6e9"/><rect x="14" y="92" width="14" height="14" rx="1" fill="#1a1208"/>
+              <rect x="50" y="50" width="20" height="20" rx="4" fill="#c9922a"/><text x="60" y="64" text-anchor="middle" font-size="10" fill="white" font-family="serif" font-weight="bold">LS</text>
+            </svg>
+          </div>
+          <div class="qr-label">linguastar@upi</div>
+          <div class="qr-amount" id="qrAmount">—</div>
+        </div>
+      </div>
+      <button class="btn-pay" id="payBtn" onclick="processPayment()">💳 Pay <span id="payBtnAmount">—</span> via Razorpay</button>
+      <div class="secure-note">🔒 256-bit SSL · Razorpay Secured</div>
+    </div>
+  </div>
+</div>
+
+<!-- Payment Success Modal -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-box">
+    <div class="success-icon">✅</div>
+    <h3>Payment Successful!</h3>
+    <p>Your payment has been confirmed. Your content is now unlocked and ready to read.</p>
+    <div class="tx-id" id="txIdDisplay">Transaction ID: —</div>
+    <button class="btn-close-success" onclick="closeSuccess()">Go to My Profile</button>
+  </div>
+</div>
+
+<!-- ========== PROFILE ========== -->
+<div class="page" id="profile">
+  <div class="profile-wrap">
+    <div class="profile-header">
+      <div class="avatar" id="profileAvatar">A</div>
+      <div class="profile-info">
+        <h2 id="profileName">—</h2>
+        <p id="profileEmail">Loading...</p>
+        <span class="profile-badge" id="profileBadge">📚 Free Member</span>
+      </div>
+      <button class="btn-secondary" style="margin-left:auto" onclick="handleLogout()">Log Out</button>
+    </div>
+    <!-- Subscription Banner -->
+    <div class="sub-banner" id="subBanner">
+      <div>
+        <h3 id="subLabel">No Active Subscription</h3>
+        <p id="subInfo">Upgrade to access the full library.</p>
+      </div>
+      <div class="timer-display" id="timerDisplay">—</div>
+      <button class="btn-upgrade" onclick="show('pricing',null)">Upgrade Plan</button>
+    </div>
+    <div class="profile-grid">
+      <div class="profile-card">
+        <h3>📈 Learning Progress</h3>
+        <div class="progress-item"><div class="pi-top"><span>🇮🇳 Hindi</span><span>0%</span></div><div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div></div>
+        <div class="progress-item"><div class="pi-top"><span>🇮🇳 Tamil</span><span>0%</span></div><div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div></div>
+        <div class="progress-item"><div class="pi-top"><span>🇮🇳 Telugu</span><span>0%</span></div><div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div></div>
+      </div>
+      <div class="profile-card">
+        <h3>📚 My Purchases</h3>
+        <div class="purchases-list" id="purchasesList">
+          <div class="empty-state"><div class="empty-icon">📖</div><p>No purchases yet.</p></div>
+        </div>
+      </div>
+      <div class="profile-card">
+        <h3>📅 Activity (Last 35 Days)</h3>
+        <div class="activity-grid" id="activityGrid"></div>
+      </div>
+      <div class="profile-card">
+        <h3>⭐ Quick Actions</h3>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px">
+          <button class="btn-primary" onclick="show('books',null)">Browse Books</button>
+          <button class="btn-secondary" onclick="show('pricing',null)">View Plans</button>
+        </div>
+      </div>
+      <div class="profile-card profile-full" style="background: linear-gradient(135deg, var(--brand-primary), #8a5a19); color: white; text-align: center; padding: 40px 20px;">
+        <h3 style="color: white; margin-bottom: 20px;">✨ Daily Motivation</h3>
+        <p style="font-size: 1.2rem; font-style: italic; line-height: 1.6; max-width: 600px; margin: 0 auto;">"To learn a language is to have one more window from which to look at the world."</p>
+        <p style="margin-top: 15px; font-weight: bold;">– Chinese Proverb</p>
+        
+        <div style="margin-top: 30px; background: rgba(255,255,255,0.1); padding: 15px; border-radius: 12px; display: inline-block;">
+          <h4 style="margin-bottom: 5px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">Live Tracking System</h4>
+          <div style="display: flex; gap: 20px; justify-content: center; align-items: center; margin-top: 10px;">
+             <div><span id="statStreak" style="font-size: 1.5rem; font-weight: bold;">0</span><br><span style="font-size: 0.8rem;">Days Streak</span></div>
+             <div><span id="statHours" style="font-size: 1.5rem; font-weight: bold;">0h</span><br><span style="font-size: 0.8rem;">Hours Read</span></div>
+             <div><span id="statBooks" style="font-size: 1.5rem; font-weight: bold;">0</span><br><span style="font-size: 0.8rem;">Books Finished</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== ABOUT US ========== -->
+<div class="page" id="about">
+  <div class="about-hero">
+    <div class="section-label">Our Story</div>
+    <h1>Born from a Love of<em>Indian Languages</em></h1>
+    <p>LinguaStar was founded to make India's rich linguistic heritage accessible to every learner — affordable, secure, and beautifully curated.</p>
+  </div>
+  <div class="about-grid">
+    <div class="about-block warm">
+      <h2>Our Mission</h2>
+      <p>We exist to make world-class Indian language learning materials accessible to every curious mind. We curate books that are pedagogically sound, culturally rich, and genuinely enjoyable to read — at prices that don't exclude anyone.</p>
+    </div>
+    <div class="about-block dark">
+      <h2>Our Vision</h2>
+      <p style="color:rgba(253,246,233,0.85)">A world where every Indian can read, write, and celebrate languages beyond their mother tongue. One book at a time, we're building that world — starting with 12 languages and growing.</p>
+    </div>
+  </div>
+  <div class="team-section">
+    <div class="section-label">The People</div>
+    <h2>Meet Our Team</h2>
+    <p class="sub">Passionate educators, linguists, and technologists</p>
+    <div class="team-grid">
+      <div class="team-card"><div class="team-avatar" style="background:linear-gradient(135deg,#c9922a,#b84c1a)">R</div><h4>Ravi Krishnan</h4><small>Co-Founder &amp; CEO</small></div>
+      <div class="team-card"><div class="team-avatar" style="background:linear-gradient(135deg,#2c4a2c,#5a7a5c)">A</div><h4>Ananya Patel</h4><small>Head of Curation</small></div>
+      <div class="team-card"><div class="team-avatar" style="background:linear-gradient(135deg,#1a3050,#2a6080)">S</div><h4>Siddharth Nair</h4><small>Lead Designer</small></div>
+      <div class="team-card"><div class="team-avatar" style="background:linear-gradient(135deg,#4a1a2c,#8a3050)">M</div><h4>Meera Iyer</h4><small>Linguistics Advisor</small></div>
+    </div>
+  </div>
+  <div class="values-section">
+    <div class="section-label">What We Stand For</div>
+    <h2>Our Values</h2>
+    <div class="values-grid">
+      <div class="value-card"><div class="value-icon">📖</div><h3>Depth over Gimmicks</h3><p>Real language learning requires depth and patience. We curate books that build true understanding.</p></div>
+      <div class="value-card"><div class="value-icon">🛡️</div><h3>Content Protection</h3><p>We protect authors and publishers. No downloads, no sharing — just secure, gated reading.</p></div>
+      <div class="value-card"><div class="value-icon">🤝</div><h3>Accessible to All</h3><p>Quality education should not be a luxury. ₹59 per book or ₹199 for the full library.</p></div>
+    </div>
+  </div>
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">Lingua<span>Star</span></div>
+        <p>India's premier platform for learning Indian languages through curated, secure digital books.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <a onclick="show('books',null)">All Books</a>
+        <a onclick="show('pricing',null)">Pricing</a>
+        <a onclick="show('about',null)">About Us</a>
+      </div>
+      <div class="footer-col">
+        <h4>Account</h4>
+        <a onclick="show('signin',null)">Sign In</a>
+        <a onclick="show('signup',null)">Sign Up</a>
+        <a onclick="show('profile',null)">Profile</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a onclick="show('privacy',null)">Privacy Policy</a>
+        <a onclick="show('terms',null)">Terms of Service</a>
+        <a onclick="show('refund',null)">Refund Policy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 LinguaStar. All rights reserved.</p>
+      <div class="footer-links"><a onclick="show('privacy',null)">Privacy</a><a onclick="show('terms',null)">Terms</a><a onclick="show('about',null)">Support</a></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ========== TERMS OF SERVICE ========== -->
+<div class="page" id="terms">
+  <div class="legal-page">
+    <a class="back-link" onclick="show('home',null)">← Back to Home</a>
+    <h1>Terms of Service</h1>
+    <p class="last-updated">Last updated: April 26, 2026</p>
+
+    <div class="highlight-box">
+      By creating an account or using LinguaStar, you agree to these Terms of Service. Please read them carefully before proceeding.
+    </div>
+
+    <h2>1. Acceptance of Terms</h2>
+    <p>By accessing or using the LinguaStar platform ("Service"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, you may not access or use the Service. These Terms apply to all visitors, users, and others who access the Service.</p>
+
+    <h2>2. Account Registration</h2>
+    <p>To access certain features of the Service, you must register for an account. When you register, you agree to:</p>
+    <ul>
+      <li>Provide accurate, current, and complete information during registration</li>
+      <li>Maintain and promptly update your account information</li>
+      <li>Maintain the security and confidentiality of your login credentials</li>
+      <li>Accept responsibility for all activities that occur under your account</li>
+      <li>Notify us immediately of any unauthorized use of your account</li>
+    </ul>
+    <p>You must be at least 13 years old to create an account. If you are under 18, you must have parental or guardian consent to use the Service.</p>
+
+    <h2>3. Digital Content & Licensing</h2>
+    <p>When you purchase a book or subscribe to a plan on LinguaStar, you are granted a <strong>limited, non-exclusive, non-transferable, revocable license</strong> to access and read the digital content through our platform. You do <strong>not</strong> acquire ownership of the content.</p>
+    <ul>
+      <li><strong>Individual Purchases (₹59/book):</strong> You receive permanent access to read that book through the LinguaStar reader, as long as your account remains active and in good standing.</li>
+      <li><strong>Standard Plan (₹199/30 days):</strong> You receive access to the entire library for 30 calendar days from the date of purchase.</li>
+      <li><strong>Premium Plan (₹299/60 days):</strong> You receive access to the entire library for 60 calendar days from the date of purchase.</li>
+    </ul>
+
+    <h2>4. Prohibited Conduct</h2>
+    <p>You agree NOT to:</p>
+    <ul>
+      <li>Copy, reproduce, distribute, or publicly display any content from the platform</li>
+      <li>Use screen capture, scraping tools, or any automated means to extract content</li>
+      <li>Circumvent, disable, or interfere with security-related features of the Service</li>
+      <li>Share your account credentials with third parties</li>
+      <li>Use the Service for any illegal or unauthorized purpose</li>
+      <li>Attempt to reverse-engineer, decompile, or disassemble any part of the Service</li>
+    </ul>
+
+    <h2>5. Content Protection</h2>
+    <p>All books and learning materials on LinguaStar are protected by copyright and intellectual property laws. The Service implements technical protection measures including (but not limited to) disabling right-click, preventing text selection, and blocking keyboard shortcuts for copying or printing. Circumventing these protections is a violation of these Terms and may result in immediate account termination.</p>
+
+    <h2>6. Payment & Billing</h2>
+    <p>All payments are processed securely through <strong>Razorpay</strong>, India's leading payment gateway. We accept UPI, credit/debit cards, and net banking. All prices are listed in Indian Rupees (₹) and are inclusive of applicable taxes. Payments are processed in the smallest currency unit (paise).</p>
+
+    <h2>7. Account Termination</h2>
+    <p>We reserve the right to suspend or terminate your account at any time, without prior notice, for conduct that we determine violates these Terms or is harmful to other users, us, or third parties, or for any other reason at our sole discretion. Upon termination, your right to use the Service will immediately cease.</p>
+
+    <h2>8. Limitation of Liability</h2>
+    <p>To the maximum extent permitted by applicable law, LinguaStar shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of profits or revenues, whether incurred directly or indirectly, or any loss of data, use, goodwill, or other intangible losses.</p>
+
+    <h2>9. Changes to Terms</h2>
+    <p>We reserve the right to modify these Terms at any time. We will notify users of any material changes by posting the new Terms on this page and updating the "Last updated" date. Your continued use of the Service after such changes constitutes your acceptance of the new Terms.</p>
+
+    <h2>10. Governing Law</h2>
+    <p>These Terms shall be governed by and construed in accordance with the laws of India. Any disputes arising out of or in connection with these Terms shall be subject to the exclusive jurisdiction of the courts in Bangalore, Karnataka, India.</p>
+
+    <div class="contact-box">
+      <h3>📧 Questions?</h3>
+      <p>If you have any questions about these Terms, please contact us at <strong>legal@linguastar.in</strong></p>
+    </div>
+  </div>
+</div>
+
+<!-- ========== PRIVACY POLICY ========== -->
+<div class="page" id="privacy">
+  <div class="legal-page">
+    <a class="back-link" onclick="show('home',null)">← Back to Home</a>
+    <h1>Privacy Policy</h1>
+    <p class="last-updated">Last updated: April 26, 2026</p>
+
+    <div class="highlight-box">
+      Your privacy matters to us. This policy explains what data we collect, how we use it, and your rights regarding your personal information.
+    </div>
+
+    <h2>1. Information We Collect</h2>
+    <h3>Information you provide:</h3>
+    <ul>
+      <li><strong>Account Data:</strong> Name, email address, and encrypted password when you register</li>
+      <li><strong>Payment Data:</strong> Processed securely by Razorpay — we never store your card numbers, UPI PINs, or bank credentials</li>
+      <li><strong>Profile Data:</strong> Preferred language, learning level, and other optional settings</li>
+    </ul>
+    <h3>Information collected automatically:</h3>
+    <ul>
+      <li><strong>Usage Data:</strong> Pages visited, books read, reading progress, and feature interactions</li>
+      <li><strong>Device Data:</strong> Browser type, operating system, screen resolution, and IP address</li>
+      <li><strong>Cookies:</strong> Session cookies for authentication (httpOnly, secure) — no third-party tracking cookies</li>
+    </ul>
+
+    <h2>2. How We Use Your Information</h2>
+    <ul>
+      <li>To create and manage your account</li>
+      <li>To process payments and deliver purchased content</li>
+      <li>To personalize your learning experience</li>
+      <li>To track your reading progress and activity</li>
+      <li>To send transactional emails (purchase confirmations, password resets)</li>
+      <li>To improve the Service and fix bugs</li>
+      <li>To enforce our Terms of Service and prevent fraud</li>
+    </ul>
+
+    <h2>3. Data Security</h2>
+    <p>We take data security seriously and implement industry-standard measures:</p>
+    <ul>
+      <li>Passwords are hashed using <strong>bcrypt</strong> with 12 salt rounds — we never store plaintext passwords</li>
+      <li>JWT access tokens are stored in memory only — never in localStorage or cookies</li>
+      <li>Refresh tokens are stored as httpOnly secure cookies with strict sameSite policy</li>
+      <li>All API communication uses HTTPS encryption</li>
+      <li>Rate limiting is applied to prevent brute-force attacks</li>
+      <li>Account lockout after 5 failed login attempts (15-minute cooldown)</li>
+    </ul>
+
+    <h2>4. Data Sharing</h2>
+    <p>We do <strong>not</strong> sell, rent, or trade your personal information to third parties. We share data only with:</p>
+    <ul>
+      <li><strong>Razorpay:</strong> Payment processing (governed by their privacy policy)</li>
+      <li><strong>MongoDB Atlas:</strong> Database hosting (data stored securely in cloud infrastructure)</li>
+      <li><strong>Law Enforcement:</strong> Only when required by law or legal process</li>
+    </ul>
+
+    <h2>5. Your Rights</h2>
+    <p>You have the right to:</p>
+    <ul>
+      <li>Access and review your personal data via your Profile page</li>
+      <li>Update or correct your account information at any time</li>
+      <li>Request deletion of your account and associated data</li>
+      <li>Withdraw consent for optional data processing</li>
+    </ul>
+
+    <h2>6. Data Retention</h2>
+    <p>We retain your account data for as long as your account is active. If you request account deletion, we will remove your personal data within 30 days, except where we are required by law to retain certain information (e.g., payment records for tax purposes).</p>
+
+    <h2>7. Children's Privacy</h2>
+    <p>The Service is not intended for children under 13. We do not knowingly collect personal information from children under 13. If we discover that we have collected such information, we will take steps to delete it promptly.</p>
+
+    <h2>8. Changes to This Policy</h2>
+    <p>We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the "Last updated" date.</p>
+
+    <div class="contact-box">
+      <h3>📧 Privacy Concerns?</h3>
+      <p>Contact our Data Protection Officer at <strong>privacy@linguastar.in</strong></p>
+    </div>
+  </div>
+</div>
+
+<!-- ========== REFUND POLICY ========== -->
+<div class="page" id="refund">
+  <div class="legal-page">
+    <a class="back-link" onclick="show('home',null)">← Back to Home</a>
+    <h1>Refund Policy</h1>
+    <p class="last-updated">Last updated: April 26, 2026</p>
+
+    <div class="highlight-box">
+      We want you to be satisfied with your purchase. Please read our refund policy carefully before making a purchase.
+    </div>
+
+    <h2>1. Digital Content — No Refunds</h2>
+    <p>Due to the nature of digital content, <strong>all sales are final</strong>. Once a book has been purchased and access has been granted, we cannot offer refunds. By completing a purchase, you acknowledge that you are acquiring access to digital content and waive any right of withdrawal.</p>
+
+    <h2>2. Subscription Plans</h2>
+    <p>Subscription plans (Standard ₹199/30-day and Premium ₹299/60-day) are non-refundable once activated. Your subscription will remain active for the full duration of the plan, even if you choose not to use it.</p>
+
+    <h2>3. Exceptions</h2>
+    <p>We may consider refund requests in the following exceptional circumstances:</p>
+    <ul>
+      <li><strong>Duplicate Payment:</strong> If you were charged twice for the same purchase due to a technical error</li>
+      <li><strong>Failed Delivery:</strong> If the purchased content is completely inaccessible due to a platform error on our end</li>
+      <li><strong>Unauthorized Transaction:</strong> If your account was compromised and a purchase was made without your consent</li>
+    </ul>
+    <p>Refund requests for the above exceptions must be submitted within <strong>7 days</strong> of the transaction date.</p>
+
+    <h2>4. How to Request a Refund</h2>
+    <p>To request a refund under the exceptions listed above:</p>
+    <ul>
+      <li>Email us at <strong>support@linguastar.in</strong></li>
+      <li>Include your registered email address and transaction ID</li>
+      <li>Describe the issue in detail</li>
+    </ul>
+    <p>We will review your request and respond within 3–5 business days. Approved refunds will be processed to your original payment method within 5–10 business days.</p>
+
+    <h2>5. Plan Cancellation</h2>
+    <p>There is no auto-renewal on LinguaStar subscriptions. When your plan expires, access to subscription-only content will be revoked automatically. You will not be charged again unless you manually purchase a new plan. Individually purchased books remain accessible permanently.</p>
+
+    <div class="contact-box">
+      <h3>📧 Need Help?</h3>
+      <p>For refund inquiries, contact us at <strong>support@linguastar.in</strong></p>
+    </div>
+  </div>
+</div>
+
+<!-- ========== BOOK READER ========== -->
+
+<div class="reader-page" id="readerPage">
+  <div class="reader-topbar">
+    <div><div class="rtb-title" id="readerTitle">—</div><div class="rtb-info">LinguaStar Reader · AI Assistant Enabled</div></div>
+    <div style="display:flex; gap:10px; align-items:center; margin-left:auto;">
+      <button class="btn-secondary" id="voiceBtn" onclick="toggleVoice()" style="padding: 6px 12px; font-size: 0.75rem; border-color:var(--brand-primary); color:var(--brand-primary)">🔊 AI Read Aloud</button>
+      <button class="reader-close" onclick="closeReader()">✕ Close</button>
+    </div>
+  </div>
+  <div id="readerBody" class="reader-content">
+    <div class="reader-content-inner" id="readerInner"></div>
+  </div>
+  <div class="reader-locked" id="readerLocked" style="display:none">
+    <div class="lock-big">🔒</div>
+    <h2>Content Locked</h2>
+    <p>Purchase this book or subscribe to a plan to unlock full reading access.</p>
+    <button class="btn-primary" onclick="closeReader();show('pricing',null)">View Plans</button>
+  </div>
+</div>
+
+<script src="./js/tokenStore.js?v=1.1"></script>
+<script src="./js/api.js?v=1.1"></script>
+<script src="./js/main.js?v=1.1"></script>
+<script src="./js/auth.js?v=1.1"></script>
+<script src="./js/books.js?v=1.1"></script>
+<script src="./js/payment.js?v=1.1"></script>
+<script src="./js/profile.js?v=1.1"></script>
+
+<!-- PDF.js library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+</script>
+
+<script>
+// Reader State
+let pdfDoc = null;
+let pageNum = 1;
+let pageIsRendering = false;
+let pageNumIsPending = null;
+const scale = 1.5;
+
+document.addEventListener('contextmenu', e => { if(e.target.closest('#readerPage')) e.preventDefault(); });
+document.addEventListener('keydown', e => {
+  if((e.ctrlKey||e.metaKey)&&['s','p','u'].includes(e.key.toLowerCase())) e.preventDefault();
+  
+  // Arrow key navigation
+  if(document.getElementById('readerPage').classList.contains('open')) {
+    if(e.key === 'ArrowRight') onNextPage();
+    if(e.key === 'ArrowLeft') onPrevPage();
+  }
+});
+
+function renderPage(num) {
+  pageIsRendering = true;
+  
+  pdfDoc.getPage(num).then(page => {
+    const canvas = document.getElementById('pdfRenderCanvas');
+    if(!canvas) return;
+    const ctx = canvas.getContext('2d');
+    
+    // Fit width to screen if small
+    const containerWidth = document.getElementById('readerInner').clientWidth;
+    const unscaledViewport = page.getViewport({ scale: 1.0 });
+    const currentScale = containerWidth < unscaledViewport.width ? (containerWidth / unscaledViewport.width) * 0.95 : scale;
+    
+    const viewport = page.getViewport({ scale: currentScale });
+    canvas.height = viewport.height;
+    canvas.width = viewport.width;
+
+    const renderCtx = { canvasContext: ctx, viewport: viewport };
+    page.render(renderCtx).promise.then(() => {
+      pageIsRendering = false;
+      const container = document.getElementById('pdfContainer');
+      if(container) container.classList.remove('shimmer');
+      
+      if(pageNumIsPending !== null) {
+        renderPage(pageNumIsPending);
+        pageNumIsPending = null;
+      }
+    });
+
+    const label = document.getElementById('pageCountLabel');
+    if(label) label.textContent = `Page ${num} of ${pdfDoc.numPages}`;
+  });
+}
+
+function queueRenderPage(num) {
+  if(pageIsRendering) {
+    pageNumIsPending = num;
+  } else {
+    renderPage(num);
+  }
+}
+
+function onPrevPage() {
+  if(pageNum <= 1 || !pdfDoc) return;
+  pageNum--;
+  queueRenderPage(pageNum);
+}
+
+function onNextPage() {
+  if(!pdfDoc || pageNum >= pdfDoc.numPages) return;
+  pageNum++;
+  queueRenderPage(pageNum);
+}
+
+function openReader(bookId, title) {
+  document.getElementById('readerTitle').textContent = title;
+  document.getElementById('readerPage').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  
+  const body = document.getElementById('readerBody');
+  const locked = document.getElementById('readerLocked');
+  const inner = document.getElementById('readerInner');
+  
+  if(!tokenStore.hasToken()){ body.style.display='none'; locked.style.display='flex'; return; }
+  
+  body.style.display='block'; locked.style.display='none';
+  
+  // Setup UI
+  inner.innerHTML = `
+    <div style="text-align:center; padding-bottom:20px;">
+      <div style="margin-bottom:15px; display:flex; justify-content:center; align-items:center; gap:15px; background:#fff; padding:10px; border-radius:8px; box-shadow:0 2px 10px rgba(0,0,0,0.05); position:sticky; top:10px; z-index:100;">
+        <button class="btn-primary" onclick="onPrevPage()" style="padding:5px 15px; font-size:0.8rem">← Prev</button>
+        <span id="pageCountLabel" style="font-weight:600; color:var(--text-dark); min-width:100px;">Loading...</span>
+        <button class="btn-primary" onclick="onNextPage()" style="padding:5px 15px; font-size:0.8rem">Next →</button>
+      </div>
+      <div id="pdfContainer" class="shimmer" style="display:inline-block; border-radius:4px; min-width:300px; min-height:400px;">
+        <canvas id="pdfRenderCanvas" style="box-shadow:0 5px 25px rgba(0,0,0,0.15); border-radius:4px; max-width:100%;"></canvas>
+      </div>
+    </div>
+  `;
+
+  // Load PDF
+  const loadingTask = pdfjsLib.getDocument({
+    url: '/api/v1/books/'+bookId+'/read',
+    httpHeaders: { 'Authorization': 'Bearer ' + tokenStore.get() }
+  });
+
+  loadingTask.promise.then(pdf => {
+    pdfDoc = pdf;
+    pageNum = 1;
+    renderPage(pageNum);
+    startActivityPing(bookId);
+  }).catch(err => {
+    console.error(err);
+    if(err.status === 403 || err.status === 401 || err.message.includes('Forbidden')) {
+      body.style.display='none'; locked.style.display='flex';
+    } else {
+      inner.innerHTML = '<p style="color:red;text-align:center;padding:50px;">Failed to load PDF. It may be missing on the server.</p>';
+    }
+  });
+}
+
+function closeReader(){
+  document.getElementById('readerPage').classList.remove('open');
+  document.body.style.overflow='';
+  pdfDoc = null; // Free memory
+  stopActivityPing();
+}
+</script>
+</body>
+</html>
+
