@@ -208,6 +208,7 @@ async function handleSignin() {
     setBtnLoading('signinBtn', false, 'Sign In');
   }
 }
+window.handleSignin = handleSignin; // Make global for Vite
 
 /* ─── Sign Up ─────────────────────────────────────────── */
 async function handleSignup() {
@@ -258,6 +259,7 @@ async function handleSignup() {
     setBtnLoading('signupBtn', false, 'Create Account');
   }
 }
+window.handleSignup = handleSignup; // Make global for Vite
 
 /* ─── OTP Verification ───────────────────────────────── */
 async function handleVerifyOtp() {
@@ -324,4 +326,5 @@ async function handleLogout() {
   show('home', null);
   showToast('You have been signed out.', 'success');
 }
+window.handleLogout = handleLogout; // Make global for Vite
 

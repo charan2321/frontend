@@ -8,6 +8,7 @@ function selectUpiApp(el, app) {
   el.classList.add('sel');
   selectedUpiApp = app;
 }
+window.selectUpiApp = selectUpiApp; // Make global for Vite
 
 function verifyUpiId() {
   const id = document.getElementById('upiIdInput').value.trim();
@@ -16,6 +17,7 @@ function verifyUpiId() {
   if (status) { status.style.display = 'block'; }
   showToast('UPI ID verified ✓', 'success');
 }
+window.verifyUpiId = verifyUpiId; // Make global for Vite
 
 function addToCart(name, priceStr, bookId = null) {
   const p = parseInt(priceStr.replace(/[₹,]/g, ''));
@@ -24,6 +26,7 @@ function addToCart(name, priceStr, bookId = null) {
   show('payment', null);
   showToast(name + ' added. Complete payment below.', 'success');
 }
+window.addToCart = addToCart; // Make global for Vite
 
 function startSubscriptionCheckout(plan) {
   // plan: '30day' | '60day'
@@ -33,6 +36,7 @@ function startSubscriptionCheckout(plan) {
   updateCartUI();
   show('payment', null);
 }
+window.startSubscriptionCheckout = startSubscriptionCheckout; // Make global for Vite
 
 function updateCartUI() {
   const { name, price } = cartItem;
@@ -105,6 +109,7 @@ async function processPayment() {
     if (btn) { btn.disabled = false; btn.innerHTML = '💳 Pay via UPI'; }
   }
 }
+window.processPayment = processPayment; // Make global for Vite
 
 async function verifyPayment(razorpayResponse) {
   try {
@@ -151,6 +156,7 @@ function closeSuccess() {
     show('signin', null);
   }
 }
+window.closeSuccess = closeSuccess; // Make global for Vite
 
 /* Pricing page FAQ */
 function toggleFaq(btn) {
@@ -158,3 +164,4 @@ function toggleFaq(btn) {
   btn.classList.toggle('open');
   answer.classList.toggle('open');
 }
+window.toggleFaq = toggleFaq; // Make global for Vite

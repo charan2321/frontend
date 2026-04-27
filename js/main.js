@@ -7,6 +7,7 @@ function setTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
   localStorage.setItem('ls-theme', theme);
 }
+window.setTheme = setTheme; // Make global for Vite
 // Boot: restore saved theme
 const savedTheme = localStorage.getItem('ls-theme') || 'light';
 setTheme(savedTheme);
@@ -44,6 +45,7 @@ function show(pageId, linkEl) {
   // Close mobile menu
   document.getElementById('mobileMenu').classList.remove('open');
 }
+window.show = show; // Make global for Vite
 
 /* AI Voice Assistant */
 let isSpeaking = false;

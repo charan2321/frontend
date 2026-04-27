@@ -77,12 +77,14 @@ async function renderBooks(filter = 'All') {
         drawFakePdfPage(`pdf-canvas-${book.id}`, book.color1, book.color2, book.title, book.language);
     });
 }
+window.renderBooks = renderBooks; // Make global for Vite
 
 function filterActive(btn) {
     document.querySelectorAll('#booksFilterBar .filter-btn').forEach(b => b.classList.remove('on'));
     btn.classList.add('on');
     renderBooks(btn.textContent);
 }
+window.filterActive = filterActive; // Make global for Vite
 
 function drawFakePdfPage(canvasId, color1, color2, title, lang) {
     const canvas = document.getElementById(canvasId);
@@ -127,10 +129,12 @@ function openPdfModal(bookTitle, price) {
     
     document.getElementById('pdfModal').classList.add('open');
 }
+window.openPdfModal = openPdfModal; // Make global for Vite
 
 function closePdfModal() {
     document.getElementById('pdfModal').classList.remove('open');
 }
+window.closePdfModal = closePdfModal; // Make global for Vite
 
 
 

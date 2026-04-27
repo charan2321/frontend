@@ -38,6 +38,7 @@ async function loadProfile() {
     console.error('Profile load error', e);
   }
 }
+window.loadProfile = loadProfile; // Make global for Vite
 
 function updateProfileUI(user) {
   const pName  = document.getElementById('profileName');
@@ -201,10 +202,12 @@ function startActivityPing(bookId) {
     }
   }, 5 * 60 * 1000); // every 5 minutes
 }
+window.startActivityPing = startActivityPing; // Make global for Vite
 
 function stopActivityPing() {
   if (_pingInterval) { clearInterval(_pingInterval); _pingInterval = null; }
 }
+window.stopActivityPing = stopActivityPing; // Make global for Vite
 
 async function saveSettings() {
   const newName = document.getElementById('settingsName').value.trim();
@@ -220,3 +223,4 @@ async function saveSettings() {
     showToast('Could not save. Is the server running?', 'error');
   }
 }
+window.saveSettings = saveSettings; // Make global for Vite
