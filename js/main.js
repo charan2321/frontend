@@ -107,9 +107,13 @@ function setLoggedIn(user) {
   
   document.getElementById('signinNavBtn').style.display = 'none';
   document.getElementById('signupNavBtn').style.display = 'none';
-  
+  const safeSetDisplay = (id, display) => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = display;
+  };
+
   if (user.role === 'admin') {
-    document.getElementById('adminNavLink').style.display = '';
+    safeSetDisplay('adminNavLink', '');
   }
   
   // Mobile UI
@@ -119,21 +123,27 @@ function setLoggedIn(user) {
     mobProfile.style.display = '';
   }
   
-  document.getElementById('mobSignin').style.display = 'none';
-  document.getElementById('mobSignup').style.display = 'none';
-  document.getElementById('mobLogout').style.display = '';
+  safeSetDisplay('mobSignin', 'none');
+  safeSetDisplay('mobSignup', 'none');
+  safeSetDisplay('mobLogout', '');
 }
 
 function handleLogout() {
   currentUser = null;
-  document.getElementById('signinNavBtn').style.display = '';
-  document.getElementById('signupNavBtn').style.display = '';
-  document.getElementById('profileNavLink').style.display = 'none';
-  document.getElementById('adminNavLink').style.display = 'none';
-  document.getElementById('mobSignin').style.display = '';
-  document.getElementById('mobSignup').style.display = '';
-  document.getElementById('mobProfileLink').style.display = 'none';
-  document.getElementById('mobLogout').style.display = 'none';
+  const safeSetDisplay = (id, display) => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = display;
+  };
+  
+  safeSetDisplay('signinNavBtn', '');
+  safeSetDisplay('signupNavBtn', '');
+  safeSetDisplay('profileNavLink', 'none');
+  safeSetDisplay('adminNavLink', 'none');
+  safeSetDisplay('mobSignin', '');
+  safeSetDisplay('mobSignup', '');
+  safeSetDisplay('mobProfileLink', 'none');
+  safeSetDisplay('mobLogout', 'none');
+  
   show('home', null);
   showToast('You have been signed out.', 'success');
 }
