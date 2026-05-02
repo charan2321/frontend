@@ -6,6 +6,7 @@ const API_BASE = window.location.hostname === 'localhost' || window.location.hos
   : 'https://linguastar.onrender.com';
 let _isRefreshing = false;
 let _pendingQueue = [];
+let _isLoggingOut = false;
 
 function processQueue(error, token) {
   _pendingQueue.forEach(({ resolve, reject }) => {
@@ -29,7 +30,6 @@ async function apiFetch(path, options = {}) {
   // 401 → try refresh once
   if (response.status === 401 && !options._retry) {
     if (_isRefreshing) {
-      // Queue this request
       return new Promise((resolve, reject) => {
         _pendingQueue.push({ resolve, reject });
       }).then(newToken => {
@@ -54,7 +54,16 @@ async function apiFetch(path, options = {}) {
     } catch (err) {
       processQueue(err, null);
       tokenStore.clear();
-      handleLogout();
+      // Guard: only call logout once, use raw fetch (not apiFetch) to avoid loops
+      if (!_isLoggingOut) {
+        _isLoggingOut = true;
+        fetch(`${API_BASE}/api/v1/auth/logout`, { method: 'POST', credentials: 'include' })
+          .catch(() => {}) // ignore errors
+          .finally(() => {
+            _isLoggingOut = false;
+            if (typeof handleLogout === 'function') handleLogout();
+          });
+      }
       throw err;
     } finally {
       _isRefreshing = false;
