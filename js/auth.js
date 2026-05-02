@@ -315,15 +315,24 @@ async function handleLogout() {
   try { await apiPost('/api/v1/auth/logout', {}); } catch(e) { /* ignore */ }
   tokenStore.clear();
   currentUser = null;
-  document.getElementById('signinNavBtn').style.display = '';
-  document.getElementById('signupNavBtn').style.display = '';
-  document.getElementById('profileNavLink').style.display = 'none';
-  document.getElementById('adminNavLink').style.display = 'none';
-  document.getElementById('mobSignin').style.display = '';
-  document.getElementById('mobSignup').style.display = '';
-  document.getElementById('mobProfileLink').style.display = 'none';
-  document.getElementById('mobLogout').style.display = 'none';
-  show('home', null);
+  
+  const safeSetDisplay = (id, displayValue) => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = displayValue;
+  };
+
+  safeSetDisplay('signinNavBtn', '');
+  safeSetDisplay('signupNavBtn', '');
+  safeSetDisplay('profileNavLink', 'none');
+  safeSetDisplay('adminNavLink', 'none');
+  safeSetDisplay('mobSignin', '');
+  safeSetDisplay('mobSignup', '');
+  safeSetDisplay('mobProfileLink', 'none');
+  safeSetDisplay('mobLogout', 'none');
+
+  if (typeof show === 'function') {
+    try { show('home', null); } catch(e) { /* ignore */ }
+  }
   showToast('You have been signed out.', 'success');
 }
 window.handleLogout = handleLogout; // Make global for Vite
