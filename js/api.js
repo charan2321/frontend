@@ -4,7 +4,7 @@
 const API_BASE = (
   typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_API_BASE
     ? import.meta.env.VITE_API_BASE
-    : 'http://127.0.0.1:5005'
+    : 'https://linguastar-1.onrender.com'
 );
 let _isRefreshing = false;
 let _pendingQueue = [];
