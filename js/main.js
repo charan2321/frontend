@@ -12,6 +12,9 @@ window.setTheme = setTheme; // Make global for Vite
 const savedTheme = localStorage.getItem('ls-theme') || 'light';
 setTheme(savedTheme);
 
+// Auth state is shared across module scripts.
+window.currentUser = null;
+
 // Disable right click globally
 document.addEventListener('contextmenu', event => event.preventDefault());
 
@@ -91,6 +94,7 @@ function showToast(msg, type='success') {
   t.className = 'toast ' + type + ' show';
   setTimeout(() => t.className = 'toast', 3200);
 }
+window.showToast = showToast;
 
 /* ============================================================
    AUTH STATE (Mock for now until Phase 2)
@@ -98,7 +102,7 @@ function showToast(msg, type='success') {
 let currentUser = null;
 
 function setLoggedIn(user) {
-  currentUser = user;
+  window.currentUser = user;
   const profileLink = document.getElementById('profileNavLink');
   if (profileLink) {
     profileLink.textContent = `Hello, ${user.name.split(' ')[0]}`;
@@ -127,6 +131,7 @@ function setLoggedIn(user) {
   safeSetDisplay('mobSignup', 'none');
   safeSetDisplay('mobLogout', '');
 }
+window.setLoggedIn = setLoggedIn;
 
 function handleLogout() {
   currentUser = null;

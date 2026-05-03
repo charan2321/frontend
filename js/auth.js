@@ -314,7 +314,7 @@ async function resendOtp() {
 async function handleLogout() {
   try { await apiPost('/api/v1/auth/logout', {}); } catch(e) { /* ignore */ }
   tokenStore.clear();
-  currentUser = null;
+  window.currentUser = null;
   
   const safeSetDisplay = (id, displayValue) => {
     const el = document.getElementById(id);
@@ -336,4 +336,17 @@ async function handleLogout() {
   showToast('You have been signed out.', 'success');
 }
 window.handleLogout = handleLogout; // Make global for Vite
+
+window.validateSignupEmail = validateSignupEmail;
+window.toggleEye = toggleEye;
+window.checkStrength = checkStrength;
+window.showErr = showErr;
+window.clearErr = clearErr;
+window.handleForgot = handleForgot;
+window.handleFpSend = handleFpSend;
+window.handleFpVerify = handleFpVerify;
+window.handleFpReset = handleFpReset;
+window.handleFpResend = handleFpResend;
+window.handleVerifyOtp = handleVerifyOtp;
+window.resendOtp = resendOtp;
 

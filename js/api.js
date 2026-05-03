@@ -1,10 +1,10 @@
 /* js/api.js
    Central fetch wrapper: attaches Bearer token, handles 401 → refresh → retry */
 
-const API_BASE = import.meta.env.VITE_API_BASE || (
-  window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
-    ? 'http://localhost:5005'
-    : `${window.location.protocol}//${window.location.host}`
+const API_BASE = (
+  typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_API_BASE
+    ? import.meta.env.VITE_API_BASE
+    : 'http://127.0.0.1:5005'
 );
 let _isRefreshing = false;
 let _pendingQueue = [];
@@ -91,3 +91,8 @@ async function apiPatch(path, body) {
   const res = await apiFetch(path, { method: 'PATCH', body: JSON.stringify(body) });
   return res.json();
 }
+
+window.apiFetch = apiFetch;
+window.apiGet = apiGet;
+window.apiPost = apiPost;
+window.apiPatch = apiPatch;

@@ -12,3 +12,7 @@ const tokenStore = (() => {
     hasToken() { return !!_accessToken; }
   };
 })();
+
+// Expose for other module scripts and inline handlers
+window.tokenStore = tokenStore;
+export default tokenStore;
