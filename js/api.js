@@ -1,9 +1,11 @@
 /* js/api.js
    Central fetch wrapper: attaches Bearer token, handles 401 → refresh → retry */
 
-const API_BASE = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
-  ? 'http://localhost:5005'
-  : 'https://linguastar.onrender.com';
+const API_BASE = import.meta.env.VITE_API_BASE || (
+  window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+    ? 'http://localhost:5005'
+    : `${window.location.protocol}//${window.location.host}`
+);
 let _isRefreshing = false;
 let _pendingQueue = [];
 let _isLoggingOut = false;
@@ -25,7 +27,9 @@ async function apiFetch(path, options = {}) {
   };
   if (token) headers['Authorization'] = `Bearer ${token}`;
 
-  let response = await fetch(`${API_BASE}${path}`, { ...options, headers, credentials: 'include' });
+  const fetchOptions = { ...options, headers, credentials: 'include' };
+  delete fetchOptions._retry;
+  let response = await fetch(`${API_BASE}${path}`, fetchOptions);
 
   // 401 → try refresh once
   if (response.status === 401 && !options._retry) {
