@@ -1,0 +1,8 @@
+node_modules/
+.git/
+.env
+.env.local
+.gitignore
+README.md
+src/
+vite.config.js
