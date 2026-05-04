@@ -4,7 +4,7 @@
 const API_BASE = (
   typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_API_BASE
     ? import.meta.env.VITE_API_BASE
-    : 'https://linguastar-1.onrender.com'
+    : 'https://backend-riq9.onrender.com'
 );
 let _isRefreshing = false;
 let _pendingQueue = [];
