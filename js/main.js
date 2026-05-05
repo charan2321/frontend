@@ -159,7 +159,7 @@ window.addEventListener('DOMContentLoaded', async () => {
   if (!tokenStore.hasToken()) {
     try {
       // apiGet will trigger a /refresh call in api.js because of the 401 response from /me
-      const res = await apiGet('/api/v1/users/me');
+      const res = await apiGet('/api/users/me');
       if (res.success) {
         setLoggedIn(res.data);
         // If we are on the profile page, load the data

@@ -15,9 +15,9 @@ async function loadProfile() {
   try {
     // Fetch all profile data in parallel for speed
     const [meRes, activityRes, statsRes] = await Promise.all([
-      apiGet('/api/v1/users/me'),
-      apiGet('/api/v1/users/me/activity'),
-      apiGet('/api/v1/users/me/stats')
+      apiGet('/api/users/me'),
+      apiGet('/api/users/me/activity'),
+      apiGet('/api/users/me/stats')
     ]);
 
     if (meRes.success) {
@@ -154,7 +154,7 @@ async function loadActivity() {
   const grid = document.getElementById('activityGrid');
   if (!grid) return;
   try {
-    const data = await apiGet('/api/v1/users/me/activity');
+    const data = await apiGet('/api/users/me/activity');
     if (!data.success) return;
     const activity = data.data || [];
     const activeDates = new Set(activity.map(a => new Date(a.date).toDateString()));
@@ -177,7 +177,7 @@ async function loadActivity() {
 
 async function loadStats() {
   try {
-    const data = await apiGet('/api/v1/users/me/stats');
+    const data = await apiGet('/api/users/me/stats');
     if (!data.success) return;
     const { streak, hoursRead, booksRead } = data.data;
 
@@ -213,7 +213,7 @@ async function saveSettings() {
   const newName = document.getElementById('settingsName').value.trim();
   if (!newName) { showToast('Name cannot be empty.', 'error'); return; }
   try {
-    const data = await apiPatch('/api/v1/users/me', { name: newName });
+    const data = await apiPatch('/api/users/me', { name: newName });
     if (!data.success) { showToast(data.error?.message || 'Update failed.', 'error'); return; }
     currentUser.name = newName;
     document.getElementById('profileName').textContent = newName;

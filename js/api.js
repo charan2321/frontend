@@ -49,7 +49,7 @@ async function apiFetch(path, options = {}) {
 
     _isRefreshing = true;
     try {
-      const refreshRes = await fetch(`${API_BASE}/api/v1/auth/refresh`, {
+      const refreshRes = await fetch(`${API_BASE}/api/auth/refresh`, {
         method: 'POST',
         credentials: 'include'
       });
@@ -66,7 +66,7 @@ async function apiFetch(path, options = {}) {
       tokenStore.clear();
       if (!_isLoggingOut) {
         _isLoggingOut = true;
-        fetch(`${API_BASE}/api/v1/auth/logout`, { method: 'POST', credentials: 'include' })
+        fetch(`${API_BASE}/api/auth/logout`, { method: 'POST', credentials: 'include' })
           .catch(() => {})
           .finally(() => {
             _isLoggingOut = false;

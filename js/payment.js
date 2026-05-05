@@ -65,7 +65,7 @@ async function processPayment() {
   try {
     console.log('Initiating order for:', cartItem);
     // 1. Create order server-side
-    const orderData = await apiPost('/api/v1/payments/create-order', {
+    const orderData = await apiPost('/api/payments/create-order', {
       type: cartItem.type,
       bookId: cartItem.bookId || undefined
     });
@@ -113,7 +113,7 @@ window.processPayment = processPayment; // Make global for Vite
 
 async function verifyPayment(razorpayResponse) {
   try {
-    const data = await apiPost('/api/v1/payments/verify', {
+    const data = await apiPost('/api/payments/verify', {
       razorpayOrderId: razorpayResponse.razorpay_order_id,
       razorpayPaymentId: razorpayResponse.razorpay_payment_id,
       razorpaySignature: razorpayResponse.razorpay_signature

@@ -10,7 +10,7 @@ window.addEventListener('DOMContentLoaded', async () => {
   // Instead of checking memory, we try to fetch profile. 
   // api.js will automatically try /refresh if memory is empty but cookie exists.
   try {
-    const res = await apiGet('/api/v1/users/me');
+    const res = await apiGet('/api/users/me');
     if (!res.success || res.data.role !== 'admin') {
       alert('Access Denied: Admin role required.');
       window.location.href = '../../index.html';
@@ -28,7 +28,7 @@ window.addEventListener('DOMContentLoaded', async () => {
 
 async function loadStats() {
   try {
-    const data = await apiGet('/api/v1/admin/stats');
+    const data = await apiGet('/api/admin/stats');
     if (data.success) {
       stats = data.data;
       updateStatsUI();
@@ -50,7 +50,7 @@ async function loadBooks() {
   if (!list) return;
   
   try {
-    const data = await apiGet('/api/v1/admin/books');
+    const data = await apiGet('/api/admin/books');
     if (!data.success) return;
     books = data.data;
     
@@ -76,7 +76,7 @@ async function loadUsers() {
   if (!list) return;
   
   try {
-    const data = await apiGet('/api/v1/admin/users');
+    const data = await apiGet('/api/admin/users');
     if (!data.success) return;
     users = data.data;
     
@@ -136,7 +136,7 @@ async function handleBookSubmit(e) {
   if (coverFile) formData.append('cover', coverFile);
   
   const isEdit = !!currentEditBookId;
-  const url = isEdit ? `/api/v1/admin/books/${currentEditBookId}` : '/api/v1/admin/books';
+  const url = isEdit ? `/api/admin/books/${currentEditBookId}` : '/api/admin/books';
   const method = isEdit ? 'PATCH' : 'POST';
 
   try {
@@ -166,7 +166,7 @@ async function handleBookSubmit(e) {
 async function deleteBook(id) {
   if (!confirm('Are you sure you want to unpublish this book?')) return;
   try {
-    const res = await apiFetch(`/api/v1/admin/books/${id}`, { method: 'DELETE' });
+    const res = await apiFetch(`/api/admin/books/${id}`, { method: 'DELETE' });
     const data = await res.json();
     if (data.success) {
       loadBooks();

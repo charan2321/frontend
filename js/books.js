@@ -10,7 +10,7 @@ async function renderBooks(filter = 'All') {
     grid.innerHTML = '<div class="shimmer" style="grid-column: 1/-1; height: 300px; border-radius: 12px;"></div>';
 
     try {
-        const res = await apiGet('/api/v1/books');
+        const res = await apiGet('/api/books');
         if (res.success) {
             const apiBooks = res.data.map(b => ({
                 id: b._id,

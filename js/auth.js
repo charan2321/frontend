@@ -80,7 +80,7 @@ async function handleFpSend() {
   document.getElementById('fpEmailErr').classList.remove('show');
   setBtnLoading('fpSendBtn', true, 'Send Reset Code');
   try {
-    const data = await apiPost('/api/v1/auth/forgot-password', { email });
+    const data = await apiPost('/api/auth/forgot-password', { email });
     if (!data.success) {
       showToast(data.error?.message || 'Email not found.', 'error');
       return;
@@ -103,7 +103,7 @@ async function handleFpVerify() {
   if (otp.length !== 6) { showToast('Enter the 6-digit OTP.', 'error'); return; }
   setBtnLoading('fpVerifyBtn', true, 'Verify Code');
   try {
-    const data = await apiPost('/api/v1/auth/verify-reset-otp', { email, otp });
+    const data = await apiPost('/api/auth/verify-reset-otp', { email, otp });
     if (!data.success) {
       document.getElementById('fpOtpErr').classList.add('show');
       showToast(data.error?.message || 'Invalid OTP.', 'error');
@@ -129,7 +129,7 @@ async function handleFpReset() {
   if (!fpResetToken) { showToast('Session expired. Please start again.', 'error'); show('forgotPwd', null); return; }
   setBtnLoading('fpResetBtn', true, 'Save New Password');
   try {
-    const data = await apiPost('/api/v1/auth/reset-password', { resetToken: fpResetToken, newPassword: newPwd });
+    const data = await apiPost('/api/auth/reset-password', { resetToken: fpResetToken, newPassword: newPwd });
     if (!data.success) {
       showToast(data.error?.message || 'Reset failed. Try again.', 'error');
       return;
@@ -147,7 +147,7 @@ async function handleFpReset() {
 async function handleFpResend() {
   const email = document.getElementById('fpEmailDisplay').textContent;
   try {
-    await apiPost('/api/v1/auth/forgot-password', { email });
+    await apiPost('/api/auth/forgot-password', { email });
     showToast('New code sent! Check your inbox.', 'success');
   } catch(e) {
     showToast('Failed to resend. Try again.', 'error');
@@ -174,12 +174,12 @@ async function handleSignin() {
 
   setBtnLoading('signinBtn', true, 'Sign In');
   try {
-    const data = await apiPost('/api/v1/auth/login', { email, password: pwd });
+    const data = await apiPost('/api/auth/login', { email, password: pwd });
     if (!data.success) {
       if (data.error?.message?.includes('not verified')) {
         showToast('Email not verified. Sending OTP...', 'warning');
         document.getElementById('otpEmailDisplay').textContent = email;
-        await apiPost('/api/v1/auth/otp/send', { email });
+        await apiPost('/api/auth/otp/send', { email });
         show('otp', null);
       } else {
         showToast(data.error?.message || 'Sign in failed.', 'error');
@@ -235,7 +235,7 @@ async function handleSignup() {
   setBtnLoading('signupBtn', true, 'Create Account');
   try {
     // Step 1: Register
-    const regData = await apiPost('/api/v1/auth/register', { name, email, password: pwd });
+    const regData = await apiPost('/api/auth/register', { name, email, password: pwd });
     if (!regData.success) {
       if (regData.error?.code === 'CONFLICT') {
         showErr('signupEmail','signupEmailErr');
@@ -275,7 +275,7 @@ async function handleVerifyOtp() {
 
   setBtnLoading('verifyOtpBtn', true, 'Verify & Continue');
   try {
-    const data = await apiPost('/api/v1/auth/otp/verify', { email, otp });
+    const data = await apiPost('/api/auth/otp/verify', { email, otp });
     if (!data.success) {
       if (err) err.classList.add('show');
       showToast(data.error?.message || 'Verification failed.', 'error');
@@ -312,7 +312,7 @@ async function resendOtp() {
 
 /* ─── Logout ──────────────────────────────────────────── */
 async function handleLogout() {
-  try { await apiPost('/api/v1/auth/logout', {}); } catch(e) { /* ignore */ }
+  try { await apiPost('/api/auth/logout', {}); } catch(e) { /* ignore */ }
   tokenStore.clear();
   window.currentUser = null;
   
