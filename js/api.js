@@ -1,11 +1,7 @@
 /* js/api.js
    Central fetch wrapper: attaches Bearer token, handles 401 → refresh → retry */
 
-const API_BASE = (
-  typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_API_BASE
-    ? import.meta.env.VITE_API_BASE
-    : 'https://backend-riq9.onrender.com'
-);
+const API_BASE = 'https://backend-riq9.onrender.com';
 let _isRefreshing = false;
 let _pendingQueue = [];
 let _isLoggingOut = false;
@@ -29,9 +25,18 @@ async function apiFetch(path, options = {}) {
 
   const fetchOptions = { ...options, headers, credentials: 'include' };
   delete fetchOptions._retry;
-  let response = await fetch(`${API_BASE}${path}`, fetchOptions);
 
-  // 401 → try refresh once
+  const response = await fetch(`${API_BASE}${path}`, fetchOptions);
+  if (!response.ok && response.status !== 401) {
+    const errorPayload = await response.text();
+    let errorInfo = {};
+    try { errorInfo = JSON.parse(errorPayload); } catch (_) { errorInfo = { message: errorPayload || response.statusText }; }
+    const errorMessage = errorInfo.error?.message || errorInfo.message || response.statusText || 'API request failed';
+    console.error('API error', { url: `${API_BASE}${path}`, status: response.status, body: errorInfo });
+    throw new Error(`API request failed: ${errorMessage}`);
+  }
+
+  let retryResponse = response;
   if (response.status === 401 && !options._retry) {
     if (_isRefreshing) {
       return new Promise((resolve, reject) => {
@@ -48,21 +53,21 @@ async function apiFetch(path, options = {}) {
         method: 'POST',
         credentials: 'include'
       });
+
       if (!refreshRes.ok) throw new Error('Refresh failed');
       const refreshData = await refreshRes.json();
       const newToken = refreshData.data.accessToken;
       tokenStore.set(newToken);
       processQueue(null, newToken);
       headers['Authorization'] = `Bearer ${newToken}`;
-      return fetch(`${API_BASE}${path}`, { ...options, headers, credentials: 'include', _retry: true });
+      retryResponse = await fetch(`${API_BASE}${path}`, { ...options, headers, credentials: 'include', _retry: true });
     } catch (err) {
       processQueue(err, null);
       tokenStore.clear();
-      // Guard: only call logout once, use raw fetch (not apiFetch) to avoid loops
       if (!_isLoggingOut) {
         _isLoggingOut = true;
         fetch(`${API_BASE}/api/v1/auth/logout`, { method: 'POST', credentials: 'include' })
-          .catch(() => {}) // ignore errors
+          .catch(() => {})
           .finally(() => {
             _isLoggingOut = false;
             if (typeof handleLogout === 'function') handleLogout();
@@ -74,7 +79,7 @@ async function apiFetch(path, options = {}) {
     }
   }
 
-  return response;
+  return retryResponse;
 }
 
 async function apiGet(path) {

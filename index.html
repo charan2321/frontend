@@ -941,7 +941,7 @@ function openReader(bookId, title) {
 
   // Load PDF
   const loadingTask = pdfjsLib.getDocument({
-    url: '/api/v1/books/'+bookId+'/read',
+    url: 'https://backend-riq9.onrender.com/api/v1/books/'+bookId+'/read',
     httpHeaders: { 'Authorization': 'Bearer ' + tokenStore.get() }
   });
 
